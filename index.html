@@ -134,8 +134,6 @@ kbd{font-family:inherit;font-weight:700;background:var(--marigold);color:var(--i
 @media (max-width:760px){.pause{grid-template-columns:1fr;grid-template-rows:auto 1fr}.pnav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px}.ptitle{display:none}.pbtn{white-space:nowrap}.pbody{padding:16px}}
 
 #touch{position:absolute;left:calc(14px + env(safe-area-inset-left,0px));right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:none;justify-content:space-between;align-items:flex-end;pointer-events:none}
-#stick{pointer-events:auto;touch-action:none;position:relative;width:132px;height:132px;border-radius:50%;background:rgba(255,244,224,.1);border:1px solid rgba(255,244,224,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(247,181,0,.8);box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .acts{pointer-events:auto;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .arow{display:flex;gap:10px;align-items:flex-end}
 .tb{touch-action:none;width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,244,224,.3);background:rgba(27,19,38,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--cream);font:700 12px 'DM Sans',sans-serif;cursor:pointer}
@@ -143,15 +141,18 @@ kbd{font-family:inherit;font-weight:700;background:var(--marigold);color:var(--i
 .tb.big{width:78px;height:78px;background:var(--marigold);color:var(--ink);font-size:15px}
 @media (pointer:coarse){
   #touch{display:flex}.tbtn{display:flex}
+  .tb{width:44px;height:44px;font-size:10px}.tb.big{width:56px;height:56px;font-size:12px}
+  .chip{padding:4px 8px;font-size:10px}.chip .display{font-size:12px!important}.col{gap:5px}
+  .bubble{padding:6px 10px}.bubble span{font-size:11px}.bubble b{font-size:10px}
   .bottom{position:static}
-  #speedo{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);min-width:0;padding:6px 14px;text-align:center;border-radius:14px}
-  #speedo small{display:none}#speedo span{font-size:20px}
-  #radarWrap{width:90px;height:90px}#cash{font-size:22px}#hp{width:110px}
-  .stars{font-size:14px}.stars b{display:none}
-  #weap{font-size:11px!important;padding:4px 10px!important}
-  #tracker{max-width:42vw;padding:8px 10px}#tracker .row{font-size:10px}
-  #steps{width:44vw;font-size:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
-  #prompt{bottom:calc(160px + env(safe-area-inset-bottom,0px));font-size:12px;padding:8px 14px}
+  #speedo{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);min-width:0;padding:3px 10px;text-align:center;border-radius:14px}
+  #speedo small{display:none}#speedo span{font-size:14px}
+  #radarWrap{width:68px;height:68px;border-width:2px}#cash{font-size:15px}#hp{width:76px;height:6px}
+  .stars{font-size:10px}.stars b{display:none}
+  #weap{font-size:10px!important;padding:3px 8px!important}
+  #tracker{max-width:34vw;padding:5px 8px}#tracker .row{font-size:9px;margin-bottom:3px}#tracker p{font-size:11px}
+  #steps{width:44vw;font-size:11px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  #prompt{font-size:11px;padding:5px 12px}
   .chip{padding:7px 11px;font-size:12px}
 }
 @media (max-width:760px){
@@ -164,7 +165,7 @@ kbd{font-family:inherit;font-weight:700;background:var(--marigold);color:var(--i
 }
 @media (max-height:480px){
   .card{max-height:calc(100dvh - 16px);padding:16px}
-  #stick{width:112px;height:112px}.tb{width:50px;height:50px}.tb.big{width:66px;height:66px}
+  .tb{width:42px;height:42px}.tb.big{width:54px;height:54px}
   .panel{max-height:34vh}
 }
 .ph-wrap{position:fixed;inset:0;z-index:31;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(10,6,18,.5)}
@@ -333,18 +334,23 @@ kbd{font-family:inherit;font-weight:700;background:var(--marigold);color:var(--i
 .bubble span{display:block;font-size:13px;line-height:1.45;color:#fff}
 @keyframes bubIn{from{opacity:0;transform:translateX(16px) scale(.96)}to{opacity:1;transform:none}}
 @media (pointer:coarse){
-  #bubbles{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:calc(124px + env(safe-area-inset-right,0px));width:min(240px,34vw)}
+  #bubbles{position:fixed;top:calc(40px + env(safe-area-inset-top,0px));right:calc(84px + env(safe-area-inset-right,0px));width:min(210px,30vw)}
   .bubble:nth-last-child(n+3){display:none}
-  #stack{left:160px;right:244px;width:auto;transform:none;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-  #sub{font-size:14px}
-  #steps{font-size:12.5px}
-  #prompt{font-size:12px;padding:8px 14px}
+  #stack{left:170px;right:200px;width:auto;transform:none;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  #sub{font-size:12px}
+  #steps{font-size:11px}
 }
-@media (pointer:coarse) and (max-height:480px){#stack{left:140px;right:212px}}
+@media (pointer:coarse) and (max-height:480px){#stack{left:150px;right:185px}}
 @media (pointer:coarse) and (orientation:portrait){
   #stack{left:14px;right:14px;bottom:calc(170px + env(safe-area-inset-bottom,0px))}
   #bubbles{top:42%;right:14px;width:min(260px,72vw)}
 }
+#dpad{pointer-events:auto;display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);grid-template-areas:". u ." "l c r" ". d .";gap:4px}
+#dpad .tb{font-size:16px}
+#dpad #tbRun{font-size:10px}
+#turn{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;background:#1b1326;flex-direction:column;gap:10px}
+#turn p{font-size:15px;opacity:.85}
+@media (pointer:coarse) and (orientation:portrait){#turn{display:flex}}
 </style>
 </head>
 <body>
@@ -359,12 +365,13 @@ kbd{font-family:inherit;font-weight:700;background:var(--marigold);color:var(--i
   </div>
 </div>
 
+<div id="turn"><p class="display" style="font-size:26px;opacity:1">Please turn your phone sideways</p><p>Gully Legends plays best when the phone is wide.</p></div>
 <div id="fade"></div>
 <div id="bars"></div>
 <div id="stack"><div id="sub" class="hidden"></div><div id="steps" class="hidden"><span id="mText"></span></div><div id="prompt" class="glass hidden"></div></div>
 <div id="skip" class="hidden">Tap or press any key to skip</div>
 <div id="wheel" class="hidden"></div>
-<noscript><p style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff4e0;font:16px sans-serif">Please turn on JavaScript to play Gully Legends.</p></noscript>
+<noscript><p style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff4e0;font:16px sans-serif">Please let your browser run this game, then refresh the page.</p></noscript>
 
 <div id="startScreen" class="overlay title">
   <svg class="logo" viewBox="0 0 640 330" role="img" aria-label="Gully Legends">
@@ -406,7 +413,7 @@ kbd{font-family:inherit;font-weight:700;background:var(--marigold);color:var(--i
   <div class="top">
     <div class="col">
       <div class="glass chip"><span class="display" style="font-size:17px">Nayapur</span><small id="timeTag"></small></div>
-      <div class="row2"><button id="menuBtn" class="glass chip hudbtn">Menu</button><button id="phoneBtn" class="glass chip hudbtn tbtn">Phone</button><button id="tbMap" class="glass chip hudbtn tbtn">Map</button><button id="tbView" class="glass chip hudbtn tbtn">View</button><button id="tbLights" class="glass chip hudbtn tbtn">Lights</button></div>
+      <div class="row2"><button id="menuBtn" class="glass chip hudbtn">Menu</button><button id="phoneBtn" class="glass chip hudbtn tbtn">Phone</button></div>
       <div id="tracker" class="glass hidden">
         <div class="row"><span id="mTitle">Mission</span><span id="timer">00:00</span></div>
       </div>
@@ -422,10 +429,16 @@ kbd{font-family:inherit;font-weight:700;background:var(--marigold);color:var(--i
     </div>
   </div>
   <div id="touch">
-    <div id="stick"><div id="knob"></div></div>
+    <div id="dpad">
+      <button class="tb" data-key="up" style="grid-area:u" aria-label="Forward">▲</button>
+      <button class="tb" data-key="left" style="grid-area:l" aria-label="Left">◀</button>
+      <button class="tb" data-key="run" id="tbRun" style="grid-area:c">Run</button>
+      <button class="tb" data-key="right" style="grid-area:r" aria-label="Right">▶</button>
+      <button class="tb" data-key="down" style="grid-area:d" aria-label="Back">▼</button>
+    </div>
     <div class="acts">
       <div class="arow"><button class="tb" id="tbSwap">Swap</button><button class="tb" id="tbHit">Hit</button></div>
-      <div class="arow"><button class="tb" id="tbHorn">Horn</button><button class="tb big" id="tbAction">Use</button><button class="tb" data-key="space">Jump</button></div>
+      <div class="arow"><button class="tb" id="tbHorn">Horn</button><button class="tb big" id="tbAction">Use</button><button class="tb" id="tbJump" data-key="space">Jump</button></div>
     </div>
   </div>
   <div class="bottom">
@@ -450,7 +463,7 @@ const camTarget=V3(0,1,0);
 const keys={up:false,down:false,left:false,right:false,space:false,run:false,camL:false,camR:false};
 const touchDevice=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
 const settings={sfx:80,dialogue:50,phoneAlerts:true,speedo:true,mouseLook:true,sens:50,fov:60,autoCenter:true,radar:true,shadows:!touchDevice,quality:touchDevice?0:1};
-const state={cash:500,wanted:0,wantTimer:0,crashCd:0,mission:null,done:new Set(),beam:null,ended:false,health:100,lost:0,log:[],owned:new Set(),tuned:0,paintI:0,tab:'Map',rebind:null,spot:null,lastId:1,inTemple:false,met:new Set(),stats:{time:0,walked:0,driven:0,top:0,hurt:0,wasted:0,busted:0,maxWanted:0,jobs:0},wp:null,sub:'Controls',confirm:false,wheel:false,cam:0,zones:{east:false,west:false,south:false},retry:null,hour:7,lastHour:-1,wxT:'clear',rainK:0,fogD:.0045,dim:1,hint:0,ammo:0,weapon:'fist',vest:false,kills:0,buf:'',atkCd:0};
+const state={cash:500,wanted:0,wantTimer:0,crashCd:0,mission:null,done:new Set(),beam:null,ended:false,health:100,lost:0,log:[],owned:new Set(),tuned:0,paintI:0,tab:'Map',rebind:null,spot:null,lastId:1,inTemple:false,met:new Set(),stats:{time:0,walked:0,driven:0,top:0,hurt:0,wasted:0,busted:0,maxWanted:0,jobs:0},wp:null,sub:'Controls',confirm:false,wheel:false,cam:0,zones:{east:false,west:false,south:false},retry:null,hour:7,lastHour:-1,wxT:'clear',rainK:0,fogD:.0045,dim:1,hint:0,ammo:0,weapon:'fist',vest:false,kills:0,buf:'',atkCd:0,look:{girl:false,age:'adult',outfit:'start',cap:false,glasses:false}};
 const DEFAULT_BINDS=Object.freeze({up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',run:'ShiftLeft',jump:'Space',act:'KeyE',veh:'KeyF',fire:'ControlRight',swap:'KeyQ',wheel:'Tab',cam:'KeyV',camL:'Numpad4',camR:'Numpad6',lights:'KeyL',horn:'KeyH',map:'KeyM',phone:'AltLeft',menu:'Escape'});
 const binds=Object.assign({},DEFAULT_BINDS);
 const ARROW_DIRS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
@@ -822,26 +835,37 @@ function buildWorld(){
 }
 
 const CHARS=Object.freeze([
-  {n:'Meera',hi:'Hi Aru! Mind the cows today.',x:-12,z:42,c:0x2f9e9e,p:0x1e3a8a,s:0xc58a5a,h:0x1a1a1a},
-  {n:'Iqbal Uncle',hi:'The garage is busy today, Aru.',x:10,z:14,c:0xd9d4c5,p:0x4b5563,s:0xa8683a,h:0xdddddd},
-  {n:'Tara',hi:'Need anything? I can find it for you.',x:30,z:-12,c:0xe4452b,p:0x7c2d12,s:0xc58a5a,h:0x1a1a1a},
-  {n:'Dev',hi:'Route 108 never sleeps!',x:12,z:36,c:0x3b82f6,p:0x1f2937,s:0xa8683a,h:0x1a1a1a},
-  {n:'Bunty',hi:'Race me any time, mechanic.',x:-12,z:-9,c:0x8e44ad,p:0x111827,s:0xd9a577,h:0x3b2412},
-  {n:'Raju Bhai',hi:'Need a taxi job? Just ask me.',x:-34,z:-8,c:0xf59e0b,p:0x1f2937,s:0xa8683a,h:0x1a1a1a,unlock:2},
-  {n:'Pappan',hi:'That old auto still runs like a dream.',x:15,z:13,c:0x1d4ed8,p:0x374151,s:0xa8683a,h:0x555555,unlock:4},
-  {n:'Kaveri Didi',hi:'Buses are my second home.',x:77,z:49,c:0x16a34a,p:0x1f2937,s:0xc58a5a,h:0x1a1a1a,unlock:10},
-  {n:'Gopal',hi:'The fields are green this year.',x:24,z:150,c:0xe5e7eb,p:0x8b5a2b,s:0xa8683a,h:0xdddddd,unlock:9}
+  {n:'Meera',hi:'Hi Aru! Mind the cows today.',x:-12,z:42,c:0x2f9e9e,p:0x1e3a8a,s:0xc58a5a,h:0x1a1a1a,o:{f:1,age:'kid',dup:0xf7b500}},
+  {n:'Iqbal Uncle',hi:'The garage is busy today, Aru.',x:10,z:14,c:0xd9d4c5,p:0x4b5563,s:0xa8683a,h:0xdddddd,o:{age:'old',long:1,cap:0xffffff,glasses:1}},
+  {n:'Tara',hi:'Need anything? I can find it for you.',x:30,z:-12,c:0xe4452b,p:0x7c2d12,s:0xc58a5a,h:0x1a1a1a,o:{f:1,skirt:0x7c2d12,dup:0xf7b500}},
+  {n:'Dev',hi:'Route 108 never sleeps!',x:12,z:36,c:0x3b82f6,p:0x1f2937,s:0xa8683a,h:0x1a1a1a,o:{stache:1,cap:0x1d4ed8}},
+  {n:'Bunty',hi:'Race me any time, mechanic.',x:-12,z:-9,c:0x8e44ad,p:0x111827,s:0xd9a577,h:0x3b2412,o:{age:'teen',cap:0x111827,short:1,shoe:0xffffff}},
+  {n:'Raju Bhai',hi:'Need a taxi job? Just ask me.',x:-34,z:-8,c:0xf59e0b,p:0x1f2937,s:0xa8683a,h:0x1a1a1a,unlock:2,o:{stache:1,vest:0x374151,glasses:1}},
+  {n:'Pappan',hi:'That old auto still runs like a dream.',x:15,z:13,c:0x1d4ed8,p:0x374151,s:0xa8683a,h:0x555555,unlock:4,o:{age:'old',cap:0x6b7280,stache:1,short:1}},
+  {n:'Kaveri Didi',hi:'Buses are my second home.',x:77,z:49,c:0x16a34a,p:0x1f2937,s:0xc58a5a,h:0x1a1a1a,unlock:10,o:{f:1,skirt:0x1f2937,cap:0x1f2937}},
+  {n:'Gopal',hi:'The fields are green this year.',x:24,z:150,c:0xe5e7eb,p:0x8b5a2b,s:0xa8683a,h:0xdddddd,unlock:9,o:{age:'old',turban:0xffffff,long:1,short:1,shoe:0x6b4423}}
 ]);
 function ball(parent,r,c,x,y,z){const m=new THREE.Mesh(new THREE.SphereGeometry(r,10,10),mat(c));m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
 function pivot(parent,x,y,z){const p=new THREE.Group();p.position.set(x,y,z);parent.add(p);return p}
-function humanoid(shirt,pants,skin,hair){
-  const g=new THREE.Group(),hips=pivot(g,0,.7,0),spine=pivot(hips,0,0,0),cloth=[];
-  cloth.push(block(.6,.75,.32,shirt,0,.35,0,spine));
-  const hem=pivot(hips,0,.04,0);cloth.push(block(.64,.3,.36,shirt,0,-.15,0,hem));
+function humanoid(shirt,pants,skin,hair,o){
+  o=o||{};
+  const g=new THREE.Group(),hips=pivot(g,0,.7,0),spine=pivot(hips,0,0,0),cloth=[],fem=!!o.f,tw=fem?.54:.6,am=fem?.35:.4,old=o.age==='old',kid=o.age==='kid';
+  g.scale.setScalar(kid?.74:o.age==='teen'?.9:old?.96:1);
+  if(old)spine.rotation.x=.12;
+  cloth.push(block(tw,.75,.32,shirt,0,.35,0,spine));
+  if(o.vest)block(tw+.04,.5,.36,o.vest,0,.42,0,spine);
+  if(o.dup){block(tw+.16,.1,.44,o.dup,0,.7,0,spine);block(.16,.7,.05,o.dup,.2,.35,.19,spine)}
+  const hem=pivot(hips,0,.04,0),hl=o.long?.6:.3;cloth.push(block(tw+.04,hl,.36,shirt,0,-hl/2,0,hem));
+  if(o.skirt)block(tw+.1,.5,.42,o.skirt,0,-.3,0,hem);
   const head=pivot(spine,0,.73,0);block(.4,.4,.4,skin,0,.2,0,head);block(.42,.16,.42,hair,0,.42,-.02,head);
+  if(fem){block(.44,.5,.14,hair,0,.05,-.2,head);block(.06,.3,.3,hair,-.2,.18,-.05,head);block(.06,.3,.3,hair,.2,.18,-.05,head);if(!kid)block(.05,.05,.02,0xe4452b,0,.31,.21,head)}
   block(.08,.06,.02,0x111111,-.1,.24,.21,head);block(.08,.06,.02,0x111111,.1,.24,.21,head);
-  const arm=s=>{const a=pivot(spine,s*.4,.68,0);cloth.push(block(.18,.34,.18,shirt,0,-.17,0,a));const e=pivot(a,0,-.34,0);cloth.push(block(.17,.3,.17,shirt,0,-.15,0,e));ball(e,.12,skin,0,-.33,0);return[a,e]};
-  const leg=s=>{const l=pivot(hips,s*.15,0,0);block(.25,.35,.25,pants,0,-.175,0,l);const k=pivot(l,0,-.35,0);block(.22,.35,.22,pants,0,-.175,0,k);block(.24,.1,.34,0x2b2118,0,-.3,.05,k);return[l,k]};
+  if(!fem&&(old||o.stache))block(.22,.05,.03,hair,0,.1,.21,head);
+  if(o.glasses)block(.34,.07,.02,0x111111,0,.24,.225,head);
+  if(o.cap){block(.44,.12,.44,o.cap,0,.5,0,head);block(.4,.04,.2,o.cap,0,.46,.28,head)}
+  else if(o.turban)block(.5,.24,.5,o.turban,0,.52,0,head);
+  const arm=s=>{const a=pivot(spine,s*am,.68,0);cloth.push(block(.18,.34,.18,shirt,0,-.17,0,a));const e=pivot(a,0,-.34,0),fb=block(.17,.3,.17,o.short?skin:shirt,0,-.15,0,e);if(!o.short)cloth.push(fb);if(fem)block(.2,.04,.2,0xf7b500,0,-.28,0,e);ball(e,.12,skin,0,-.33,0);return[a,e]};
+  const leg=s=>{const l=pivot(hips,s*.15,0,0);block(.25,.35,.25,pants,0,-.175,0,l);const k=pivot(l,0,-.35,0);block(.22,.35,.22,o.shorts?skin:pants,0,-.175,0,k);block(.24,.1,.34,o.shoe||0x2b2118,0,-.3,.05,k);return[l,k]};
   const[aL,eL]=arm(-1),[aR,eR]=arm(1),[lL,kL]=leg(-1),[lR,kR]=leg(1);
   return{g,hips,spine,head,hem,aL,aR,eL,eR,lL,lR,kL,kR,cloth};
 }
@@ -851,19 +875,33 @@ function armsWalk(h,t,k){h.aL.rotation.x=-Math.sin(t)*k;h.aR.rotation.x=Math.sin
 function swing(h,t,k){legsWalk(h,t,k);armsWalk(h,t,k);h.hips.rotation.y=Math.sin(t)*.1*k;h.spine.rotation.y=-Math.sin(t)*.14*k;h.hem.rotation.x=-(h.lL.rotation.x-h.lR.rotation.x)*.18}
 function label(text,y){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='rgba(27,19,38,.82)';g.fillRect(0,8,256,48);g.fillStyle='#ffd166';g.font='bold 28px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,128,33);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(3,.75,1);s.position.y=y;return s}
 function makePerson(color,x,z,x2,z2){
-  const r=a=>a[Math.floor(Math.random()*a.length)],h=humanoid(color,r([0xf5f0e6,0x2b3a67,0x6b2d2d]),r([0xc58a5a,0xa8683a,0xd9a577]),0x1a1a1a);
+  const r=a=>a[Math.floor(Math.random()*a.length)],f=Math.random()<.5,age=r(['kid','teen','adult','adult','adult','old']),o={f,age,stache:!f&&Math.random()<.4,glasses:Math.random()<.15,short:Math.random()<.3,shoe:r([0x2b2118,0x6b4423,0xffffff])},k=Math.random();
+  if(f){if(k<.4)o.skirt=r([0x7c2d12,0x1e3a8a,0x14532d,0x6b2d2d]);else if(k<.7){o.long=1;o.dup=r([0xf7b500,0xe4452b,0xffffff])}}
+  else{if(k<.3)o.cap=r([0xffffff,0x1f2937,0xe4452b]);else if(k<.45)o.turban=r([0xe4452b,0xf7b500,0xffffff]);else if(k<.6&&age!=='kid')o.vest=r([0x1f2937,0x6b2d2d,0x14532d]);if(age==='kid')o.shorts=1}
+  const h=humanoid(color,r([0xf5f0e6,0x2b3a67,0x6b2d2d]),r([0xc58a5a,0xa8683a,0xd9a577]),age==='old'?0xe5e7eb:r([0x1a1a1a,0x3b2412]),o);
   h.g.position.set(x,0,z);scene.add(h.g);
   people.push({m:h.g,h,a:V3(x,0,z),b:V3(x2,0,z2),len:Math.hypot(x2-x,z2-z),t:Math.random()*2,spd:1.2+Math.random()*.6,ph:Math.random()*6,down:0});
 }
 function makeChar(c){
-  const h=humanoid(c.c,c.p,c.s,c.h);h.g.position.set(c.x,0,c.z);h.g.add(label(c.n,2.5));scene.add(h.g);chars.push({m:h.g,h,o:Math.random()*6,n:c.n,hi:c.hi,x:c.x,z:c.z,u:c.unlock||0});h.g.visible=false;
+  const h=humanoid(c.c,c.p,c.s,c.h,c.o);h.g.position.set(c.x,0,c.z);h.g.add(label(c.n,2.5));scene.add(h.g);chars.push({m:h.g,h,o:Math.random()*6,n:c.n,hi:c.hi,x:c.x,z:c.z,u:c.unlock||0});h.g.visible=false;
 }
 function makeCow(x,z){
   const g=new THREE.Group();block(1,.9,1.9,0xf3efe6,0,1.1,0,g);block(.5,.5,.6,0xf3efe6,0,1.4,1.2,g);block(.52,.3,.3,0x1a1a1a,0,1.5,1.45,g);block(.45,.3,.1,0x6b4a2a,.3,1.2,.2,g);[[-.3,-.7],[.3,-.7],[-.3,.7],[.3,.7]].forEach(l=>block(.18,.7,.18,0xd9d2c0,l[0],.35,l[1],g));
   g.position.set(x,0,z);g.rotation.y=Math.random()*6;scene.add(g);cows.push({m:g,home:V3(x,0,z),t:Math.random()*10});
 }
+const OUTFITS=Object.freeze([{id:'start',n:'Yellow shirt',top:0xf7b500,pants:0x1e3a8a,short:1},{id:'jacket',n:'Blue jacket',top:0x2563eb,pants:0x1f2937},{id:'kurta',n:'Red kurta',top:0xe4452b,pants:0xf5f0e6,long:1},{id:'hoodie',n:'Green hoodie',top:0x16a34a,pants:0x374151}]);
+const AGES=Object.freeze(['teen','adult','old']);
+function buildPlayerBody(){
+  const L=state.look,ot=OUTFITS.find(q=>q.id===L.outfit)||OUTFITS[0];
+  return humanoid(ot.top,ot.pants,0xc58a5a,L.age==='old'?0xe5e7eb:0x1a1a1a,{f:L.girl,age:L.age,long:ot.long,short:ot.short,dup:L.girl&&ot.long?0xf7b500:0,stache:!L.girl&&L.age==='old',cap:L.cap?0xe4452b:0,glasses:L.glasses});
+}
+function refreshLook(){
+  const old=player.mesh,h=buildPlayerBody();
+  h.g.position.copy(old.position);h.g.rotation.copy(old.rotation);h.g.visible=old.visible;
+  scene.remove(old);scene.add(h.g);player.mesh=h.g;player.h=h;player.pose={};player.wm=null;equipVisual();
+}
 function makePlayer(){
-  const h=humanoid(0xf7b500,0x1e3a8a,0xc58a5a,0x1a1a1a);h.g.position.set(0,0,66);h.g.rotation.y=Math.PI;scene.add(h.g);
+  const h=buildPlayerBody();h.g.position.set(0,0,66);h.g.rotation.y=Math.PI;scene.add(h.g);
   player={mesh:h.g,h,ph:0,vy:0,ground:true,atk:0,wm:null,vel:0,turn:0,phase:0,pose:{},combo:0,move:null,fightIdle:9,land:0,dir:V3(0,0,-1)};equipVisual();
 }
 function animateAru(dt){
@@ -1106,7 +1144,7 @@ function minCop(){
 function giveGun(u){if(u.armed)return;u.armed=true;gunMesh(u.h.eR);u.h.aR.rotation.x=-1.45;u.h.eR.rotation.x=-.05}
 function spawnAt(){return[POLICE_R[0]+(Math.random()-.5)*4,POLICE_R[1]+(Math.random()-.5)*4]}
 function copFoot(armed,lv,pos,stat){
-  const dark=lv>3,swat=lv>=6,col=swat?0x1f2937:dark?0x2b3a55:0xc8b37a,h=humanoid(col,col,0xa8683a,0x111111);
+  const dark=lv>3,swat=lv>=6,col=swat?0x1f2937:dark?0x2b3a55:0xc8b37a,fem=Math.random()<.3,h=humanoid(col,col,0xa8683a,0x111111,{f:fem,stache:!fem&&Math.random()<.5,vest:swat?0x111827:0,shoe:0x111111});
   block(.46,.14,.46,swat?0x000000:dark?0x111111:0x8a1c1c,0,1.95,0,h.g);
   const p=pos||spawnAt();h.g.position.set(p[0],0,p[1]);scene.add(h.g);
   const u={k:'foot',m:h.g,h,armed:false,cd:1,ph:0,sp:swat?6.8:dark?6.2:5.2,lv,hp:40+lv*12,dead:0,mode:'active',stat:!!stat};
@@ -1294,7 +1332,7 @@ const MISSIONS=Object.freeze([
   {id:1,icon:'',name:"Back to Nayapur",story:"You are home from the city. Walk to the garage and say hello on the way. Uncle Iqbal wrote that he needs you.",time:0,pay:300,intro:{w:"Aru",s:"Home at last. Uncle Iqbal wrote that he needs me."},outro:{w:"Iqbal Uncle",s:"The notice says our garage may close. We need money, and we need proof. Let us start small."},clue:"A city notice on the garage door says the lane may be cleared for a new road.",stages:[
     {p:[-12,42],t:"Say hello to Meera",w:"Meera",s:"Welcome back, Aru! Go and see Iqbal Uncle. He has looked worried all week."},
     {p:[12,36],t:"Say hello to Dev",w:"Dev",s:"Straight to the garage, Aru. Strange men have been walking the lanes with maps."},
-    {p:[8,13],t:"Meet Iqbal Uncle at the garage",w:"Iqbal Uncle",s:"Aru, my boy! Look at this notice on the door. The city wants to clear our lane for a new road."}]},
+    {p:[8,13],t:"Meet Iqbal Uncle at the garage",w:"Iqbal Uncle",s:"Aru, my dear! Look at this notice on the door. The city wants to clear our lane for a new road."}]},
   {id:2,icon:'',name:"Parts on the Run",story:"The garage needs money to stay open. A customer is waiting for a gear part. Get it from Tara and be quick.",time:70,pay:600,intro:{w:"Iqbal Uncle",s:"Every rupee counts now. Get the gear part from Tara before the customer leaves."},outro:{w:"Iqbal Uncle",s:"Men with tape at Tara's shop, and a notice on my door. Something is going on. Ask around."},clue:"Men with measuring tapes were seen at the bazaar.",stages:[
     {p:[30,-12],t:"Get the gear part from Tara",w:"Tara",s:"Here you go! Tell Iqbal Uncle, men with measuring tapes came to my shop too."},
     {p:[8,13],t:"Bring the part to Iqbal Uncle",w:"Iqbal Uncle",s:"Perfect timing. The customer paid in full. The garage lives another week."}]},
@@ -1408,7 +1446,7 @@ function updateMission(dt){
 const SPOTS=Object.freeze([
   {id:'garage',name:'Udaan Motors',x:10,z:10,items:[{id:'paint',label:'Repaint a vehicle',desc:'A fresh colour for the vehicle you are near.',cost:100},{id:'tune',label:'Engine tune-up',desc:'Makes every vehicle a little faster. Up to 2 times.',cost:500,max:2}]},
   {id:'chai',name:'Chowk Chai Stall',x:-10,z:-12,items:[{id:'chai',label:'Cutting chai and snack',desc:'Hot and tasty. Gives you some health back.',cost:30}]},
-  {id:'clothes',name:'Tara Traders',x:-64,z:-12,items:[{id:'jacket',label:'Blue jacket',desc:'A smart new look for Aru.',cost:250,once:true}]},
+  {id:'clothes',name:'Tara Traders',x:-64,z:-12,items:[{id:'jacket',label:'Blue jacket',desc:'A smart new look for you.',cost:250,once:true},{id:'kurta',label:'Red kurta',desc:'A bright kurta, perfect for the festival.',cost:300,once:true},{id:'hoodie',label:'Green hoodie',desc:'Warm and comfy for rainy days.',cost:200,once:true},{id:'cap',label:'Red cap',desc:'Keeps the sun out of your eyes.',cost:120,once:true},{id:'shades',label:'Sunglasses',desc:'Look cool while you drive.',cost:150,once:true}]},
   {id:'temple',name:'Lake Temple',x:0,z:-61,items:[{id:'pray',label:'Offer prayers and a donation',desc:'Feel calm and strong again.',cost:50}]},
   HOSPITAL.spot,FLAT.spot,AMMO_SHOP.spot
 ]);
@@ -1466,7 +1504,9 @@ function buy(it){
   else if(it.id==='ammo'){state.ammo=Math.min(99,state.ammo+12);hudWeapon();}
   else if(it.id==='vest'){state.vest=true;}
   else if(it.id==='chai'){heal(25);}
-  else if(it.id==='jacket'){player.h.cloth.forEach(m=>{m.material=mat(0x2563eb)});}
+  else if(OUTFITS.some(q=>q.id===it.id)){state.look.outfit=it.id;refreshLook()}
+  else if(it.id==='cap'){state.look.cap=true;refreshLook()}
+  else if(it.id==='shades'){state.look.glasses=true;refreshLook()}
   else if(it.id==='pray'){heal(40);}
   else if(it.id==='heal'){heal(100);}
   else if(it.id==='rent'){}
@@ -1667,6 +1707,12 @@ function updateHud(){
   else if(spot)msg='Open '+spot.name;
   else if(nearChar())msg='Talk to '+nearChar().n;
   if(msg){setText(pr,msg);pr.classList.remove('hidden')}else pr.classList.add('hidden');
+  if(touchDevice){
+    const tog=(id,on)=>$(id).classList.toggle('hidden',!on),lab=active?'Exit':nearVehicle()?'Ride':spot?'Open':nearChar()?'Talk':'';
+    tog('tbHit',!active);tog('tbSwap',!active&&state.owned.has('pistol'));tog('tbHorn',!!active);tog('tbRun',!active);tog('tbAction',!!lab);
+    if(lab)setText($('tbAction'),lab);setText($('tbJump'),active?'Brake':'Jump');
+    if(active)keys.run=false;
+  }
   const c=(active?active.mesh:player.mesh).position;drawWorld($('radar').getContext('2d'),128,128,c.x,c.z,1.1,false);
 }
 
@@ -1767,7 +1813,7 @@ function paneSettings(b){
   }
 }
 function paneQuit(b){
-  b.append(mk('h3','phead','Quit Game'),mk('p','pnote','Your progress is not saved between sessions.'));
+  b.append(mk('h3','phead','Quit Game'),mk('p','pnote','Your progress is not saved when you close the game.'));
   const add=(label,key,fn)=>{
     const t=mk('button','pbig',state.confirm===key?'Press again to confirm: '+label:label);
     t.addEventListener('click',()=>{if(key==='level'){closeScreen('menuScreen');restartLevel();return}if(state.confirm===key){fn();return}state.confirm=key;renderMenu()});
@@ -1802,16 +1848,6 @@ function openScreen(id){
 }
 function closeScreen(id){if(id==='phoneScreen')phHide();$(id).classList.add('hidden');paused=false;mode='play';state.rebind=null;state.confirm=false}
 function toggleScreen(id){if(mode===id)closeScreen(id);else if(mode==='play')openScreen(id)}
-
-function bindStick(){
-  const st=$('stick'),kn=$('knob'),R=46;let id=null;
-  const set=(x,y)=>{const d=Math.hypot(x,y),k=d>R?R/d:1;kn.style.transform='translate('+x*k+'px,'+y*k+'px)';const on=mode==='play';keys.left=on&&x<-16;keys.right=on&&x>16;keys.up=on&&y<-16;keys.down=on&&y>16;keys.run=on&&d>R*.95};
-  const move=e=>{const r=st.getBoundingClientRect();set(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))};
-  st.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;st.setPointerCapture(id);move(e)});
-  st.addEventListener('pointermove',e=>{if(e.pointerId===id)move(e)});
-  const end=e=>{if(e.pointerId!==id)return;id=null;set(0,0)};
-  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>st.addEventListener(t,end));
-}
 
 const intro={bus:null,phase:0,t:0,bs:0,wps:[],wi:0,said:0,subT:0,eng:0};
 function setSub(text,ms){const e=$('sub');e.textContent=text;e.classList.remove('hidden');clearTimeout(intro.subT);intro.subT=setTimeout(()=>e.classList.add('hidden'),ms)}
@@ -2006,7 +2042,7 @@ function updateCamera(dt){
 function loop(){
   requestAnimationFrame(loop);
   const dt=Math.min(clock.getDelta(),.1),tm=clock.elapsedTime;
-  if(gameOn&&!paused&&!document.hidden){
+  if(gameOn&&!paused&&!document.hidden&&!(touchDevice&&innerHeight>innerWidth)){
     if(!state.intro)state.stats.time+=dt;
     if(state.intro){updateIntro(dt);updateLife(dt,tm)}
     else{state.crashCd-=dt;updatePlayer(dt);if(active)updateVehicle(active,dt);updatePolice(dt);updateMission(dt);updateLife(dt,tm);updateCamera(dt);templeCheck()}
@@ -2053,8 +2089,7 @@ function bindInput(){
   $('menuBtn').addEventListener('click',()=>{audio.init();if(mode==='play')openScreen('menuScreen')});
   const endTexts=['The lake rang with music, and the whole lane danced until midnight.','The bazaar cooked together, and every stall shared a plate with a neighbour.','Hundreds of lanterns floated over Mango Lake, and the city has never looked brighter.'];
   document.querySelectorAll('[data-end]').forEach(b=>b.addEventListener('click',()=>{const t=endTexts[Number(b.dataset.end)];if(!t)return;setText($('endText'),t+' Nayapur has a voice now, and Aru is home.');$('endChoices').classList.add('hidden');$('endClose').classList.remove('hidden')}));
-  $('tbAction').addEventListener('click',interact);$('tbHorn').addEventListener('click',()=>{if(mode==='play'&&active)audio.horn()});$('tbView').addEventListener('click',()=>{if(mode==='play')state.cam=(state.cam+1)%3});$('tbHit').addEventListener('click',playerAttack);$('tbSwap').addEventListener('click',swapWeapon);bindStick();
-  $('tbMap').addEventListener('click',()=>toggleMap());$('tbLights').addEventListener('click',()=>{if(mode==='play')cycleHeadlights()});
+  $('tbAction').addEventListener('click',interact);$('tbHorn').addEventListener('click',()=>{if(mode==='play'&&active)audio.horn()});$('tbHit').addEventListener('click',playerAttack);$('tbSwap').addEventListener('click',swapWeapon);
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeScreen(b.dataset.close)));
   const cv=$('view');
   cv.addEventListener('pointerdown',e=>{if(state.intro){endIntro();return}if(e.pointerType==='mouse'&&settings.mouseLook&&mode==='play'&&cv.requestPointerLock){try{cv.requestPointerLock()}catch(x){}}drag=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)});
@@ -2118,7 +2153,7 @@ const PH_BOOK=[
   {n:'Bunty',num:'2205',role:'Scooter racer',col:'#8e44ad',u:0,at:[-12,-9],talk:{hi:'Race me any time, mechanic.',job:'A friendly scooter race is coming. Be ready!',tip:'Shortcuts are fast, but watch the walls.',thanks:'No worries, champ.',help:'Scooter shaking? Your tune-up is overdue.'}},
   {n:'Raju Bhai',num:'2206',role:'Taxi stand boss',col:'#f59e0b',u:2,at:[-34,-8],talk:{hi:'Taxi fares are busy today.',job:'Open Roadcall. There are fares waiting.',tip:'Short pickups pay best. Do not waste time.',thanks:'Chalo, see you at the stand.',help:'Wasted or busted? A taxi will be waiting for you.'}},
   {n:'Pappan',num:'2207',role:'Auto driver',col:'#1d4ed8',u:4,at:[15,13],talk:{hi:'That old auto still runs like a dream.',job:'Short auto rides pay well. Try Roadcall.',tip:'Autos are light. Take corners gently.',thanks:'Arrey, no problem!',help:'Take the auto if your legs are tired.'}},
-  {n:'Gopal',num:'2209',role:'Farmer',col:'#8b5a2b',u:9,at:[24,150],talk:{hi:'The fields are green this year.',job:'No job today. Come for the sunrise.',tip:'Dirt roads are slow. Keep to the tar.',thanks:'God bless you, son.',help:'Come to the farm. Chai is on me.'}},
+  {n:'Gopal',num:'2209',role:'Farmer',col:'#8b5a2b',u:9,at:[24,150],talk:{hi:'The fields are green this year.',job:'No job today. Come for the sunrise.',tip:'Dirt roads are slow. Keep to the tar.',thanks:'God bless you, child.',help:'Come to the farm. Chai is on me.'}},
   {n:'Kaveri Didi',num:'2208',role:'Bus conductor',col:'#16a34a',u:10,at:[77,49],talk:{hi:'Buses are my second home.',job:'Passengers are waiting. Check Roadcall.',tip:'Stop at every stop. People are counting on you.',thanks:'Always, beta.',help:'Come to the depot. We will sort it out.'}},
   {n:'Udaan Motors',num:'1010',role:'Garage desk',svc:1,col:'#ffb02e',u:0,at:[10,10],lines:['Udaan Motors here. Bring your ride in for a repaint or a tune-up.','The garage is open all day. See you soon!']},
   {n:'City Hospital',num:'1020',role:'Help desk',svc:1,col:'#ff6b6b',u:0,at:[-80,-11],lines:['City Hospital help desk. A full check-up costs 150 rupees.','Stay safe out there. We are open all day.']},
@@ -2715,6 +2750,14 @@ function phProfile(v){
   const pills=mk('div','ph-pills');PH_STATUS.forEach(s=>{const b=mk('button',s===PH.status?'on':'',s);b.type='button';b.addEventListener('click',()=>{PH.status=s;phRefresh()});pills.append(b)});sc.append(pills);
   const cs=document.createElement('input');cs.className='ph-field';cs.type='text';cs.maxLength=24;cs.placeholder='Or write your own status';cs.style.marginTop='10px';
   cs.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const t=cs.value.trim();if(t){PH.status=t;phRefresh()}}});sc.append(cs);
+  sc.append(mk('label','ph-lab','You are'));
+  sc.append(phSeg(['Boy','Girl'],state.look.girl?1:0,i=>{state.look.girl=i===1;refreshLook();phRefresh()}));
+  sc.append(phSeg(['Teen','Adult','Senior'],AGES.indexOf(state.look.age),i=>{state.look.age=AGES[i];refreshLook();phRefresh()}));
+  sc.append(mk('label','ph-lab','Clothes'));
+  const cl=mk('div','ph-pills');
+  OUTFITS.filter(q=>q.id==='start'||state.owned.has(q.id)).forEach(q=>{const b=mk('button',q.id===state.look.outfit?'on':'',q.n);b.type='button';b.addEventListener('click',()=>{state.look.outfit=q.id;refreshLook();phRefresh()});cl.append(b)});
+  [['cap','cap','Red cap'],['shades','glasses','Sunglasses']].forEach(q=>{if(!state.owned.has(q[0]))return;const b=mk('button',state.look[q[1]]?'on':'',q[2]);b.type='button';b.addEventListener('click',()=>{state.look[q[1]]=!state.look[q[1]];refreshLook();phRefresh()});cl.append(b)});
+  sc.append(cl,mk('p','ph-dim','Buy more clothes at Tara Traders.'));
   sc.append(mk('label','ph-lab','Phone look'));
   sc.append(phSeg(['Sunset','Lake','Ember'],PH.wall,i=>{PH.wall=i;$('phone').dataset.wall=String(i);phRefresh()}));
   sc.append(mk('label','ph-lab','Player card'));
@@ -2837,7 +2880,7 @@ function phBind(){
 
 function init(){
   if(typeof THREE==='undefined'){$('startBtn').textContent='Could not load the game. Please refresh.';$('startBtn').disabled=true;return}
-  try{renderer=new THREE.WebGLRenderer({canvas:$('view'),antialias:true})}catch(e){$('startBtn').textContent='Your browser cannot show 3D. Please try another one.';$('startBtn').disabled=true;return}
+  try{renderer=new THREE.WebGLRenderer({canvas:$('view'),antialias:true})}catch(e){$('startBtn').textContent='Your browser cannot show this game. Please try another one.';$('startBtn').disabled=true;return}
   renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,600);clock=new THREE.Clock();
   buildWorld();makeRain();makePlayer();player.mesh.visible=false;CHARS.forEach(makeChar);speech.init();
@@ -2849,7 +2892,7 @@ function init(){
   [[-20,11],[16,-39],[10,28],[56,30],[-56,40],[84,28],[-84,8],[60,118],[-60,118],[12,120],[86,-12]].forEach(c=>makeCow(c[0],c[1]));
   if(location.hash==='#go')setTimeout(()=>$('startBtn').click(),50);
   bindInput();phBind();applyDisplay();audio.apply();camera.position.set(0,6,76);camTarget.set(0,1,66);camera.lookAt(camTarget);loop();
-  $('startBtn').addEventListener('click',()=>{audio.init();$('startScreen').classList.add('leaving');setTimeout(()=>$('startScreen').classList.add('hidden'),700);gameOn=true;paused=false;mode='intro';startIntro()});
+  $('startBtn').addEventListener('click',()=>{audio.init();if(touchDevice){setFullscreen(true);try{const so=screen.orientation;if(so&&so.lock)so.lock('landscape').catch(()=>{})}catch(x){}}$('startScreen').classList.add('leaving');setTimeout(()=>$('startScreen').classList.add('hidden'),700);gameOn=true;paused=false;mode='intro';startIntro()});
   const sb=$('startBtn');sb.disabled=false;setText(sb,'Start the story');$('loadHelp').classList.add('hidden');
 }
 init();
