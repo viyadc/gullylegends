@@ -367,12 +367,12 @@ p.lead{line-height:1.65}
 .close:hover{background:rgba(255,255,255,.14)}
 .mission{padding:16px 18px;background:rgba(255,255,255,.04);transition:background .15s,border-color .15s}
 .mission:hover{background:rgba(255,255,255,.07);border-color:rgba(247,181,0,.32)}
-#tracker{border-left:3px solid var(--gold)}
+#tracker{border-left:3px solid #ffffff}
 #radarWrap{border:2px solid rgba(255,244,224,.35);box-shadow:0 12px 32px rgba(0,0,0,.55),0 0 0 5px rgba(20,14,30,.45)}
 #cash{font-size:32px}
 #hp{height:10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 #hpBar{border-radius:999px}
-#prompt{padding:10px 20px;color:#fff;border-color:rgba(247,181,0,.4)}
+#prompt{padding:10px 20px;color:#fff;border-color:rgba(255,255,255,.75)}
 .pause{border-radius:26px}
 .pnav{padding:30px 16px;background:rgba(255,255,255,.03)}
 .ptitle{padding:0 14px 20px}
@@ -391,6 +391,8 @@ p.lead{line-height:1.65}
 .title .btn{box-shadow:0 12px 34px rgba(247,181,0,.35),inset 0 1px 0 rgba(255,255,255,.5)}
 @media (pointer:fine){.chip{padding:9px 16px}}
 @media (max-width:760px){.card{padding:22px}.pbody{padding:18px}}
+.bubble{border-color:rgba(255,255,255,.7)}
+#mTitle{display:none}#tracker .row{justify-content:flex-end;margin-bottom:0}
 </style>
 </head>
 <body>
@@ -495,7 +497,7 @@ let camY=0,camX=.35,drag=false,px=0,py=0;
 const camTarget=V3(0,1,0);
 const keys={up:false,down:false,left:false,right:false,space:false,run:false,camL:false,camR:false};
 const touchDevice=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
-const settings={sfx:80,dialogue:50,phoneAlerts:true,speedo:true,mouseLook:true,sens:50,fov:60,autoCenter:true,radar:true,shadows:!touchDevice,quality:touchDevice?0:1};
+const settings={sfx:80,dialogue:50,phoneAlerts:true,speedo:true,mouseLook:true,sens:50,fov:60,autoCenter:true,radar:true,shadows:!touchDevice,quality:touchDevice?0:1,draw:touchDevice?60:100};
 const state={cash:100,wanted:0,wantTimer:0,crashCd:0,mission:null,done:new Set(),beam:null,ended:false,health:100,lost:0,log:[],owned:new Set(),tuned:0,paintI:0,tab:'Map',rebind:null,spot:null,lastId:1,inTemple:false,met:new Set(),stats:{time:0,walked:0,driven:0,top:0,hurt:0,wasted:0,busted:0,maxWanted:0,jobs:0},wp:null,sub:'Controls',confirm:false,wheel:false,cam:0,zones:{east:false,west:false,south:false},retry:null,hour:7,lastHour:-1,wxT:'clear',rainK:0,fogD:.0045,dim:1,hint:0,ammo:0,weapon:'fist',vest:false,kills:0,buf:'',atkCd:0,look:{girl:false,age:'adult',outfit:'start',cap:false,glasses:false}};
 const DEFAULT_BINDS=Object.freeze({up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',run:'ShiftLeft',jump:'Space',act:'KeyE',veh:'KeyF',fire:'ControlRight',swap:'KeyQ',wheel:'Tab',cam:'KeyV',camL:'Numpad4',camR:'Numpad6',lights:'KeyL',horn:'KeyH',map:'KeyM',phone:'AltLeft',menu:'Escape'});
 const binds=Object.assign({},DEFAULT_BINDS);
@@ -550,7 +552,7 @@ speechSynthesis.speak(u);
 function mat(c,o){const k=c+(o?JSON.stringify(o):'');return mats[k]||(mats[k]=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.65},o||{})))}
 function block(w,h,d,c,x,y,z,parent,o){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m}
 function cyl(rt,rb,h,c,x,y,z,parent,seg){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||14),mat(c));m.position.set(x,y,z);m.castShadow=true;(parent||scene).add(m);return m}
-let hitBox=null;
+let hitBox=null,meeraScooter=null;
 function addBox(x,z,w,d,shop,vo){boxes.push({x,z,hw:w/2,hd:d/2,shop:shop||null,vo:!!vo})}
 function addCircle(x,z,r){boxes.push({x,z,hw:r,hd:r,r,shop:null,vo:false})}
 function pushOut(p,r,veh){
@@ -569,7 +571,7 @@ return hit;
 }
 function onRoad(x,z,m){
 m=m||0;const ax=Math.abs(x);
-if(Math.abs(z)<6+m||Math.abs(z+48)<4+m||Math.abs(z-96)<4+m||Math.abs(z-144)<4+m||Math.abs(z-192)<4+m||[0,48,96,144,192].some(r=>Math.abs(ax-r)<(r===0?6:r===96?7:4)+m)||(Math.abs(z-42)<3+m&&ax<82)||([-72,-24,24,72].some(t=>Math.abs(x-t)<2.5+m)&&z>146&&z<190))return true;
+if(Math.abs(z)<6+m||Math.abs(z+48)<4+m||Math.abs(z-96)<4+m||Math.abs(z-144)<4+m||Math.abs(z-192)<4+m||[0,48,144,192].some(r=>Math.abs(ax-r)<(r===0?6:4)+m)||(Math.abs(z-42)<3+m&&ax<82)||([-72,-24,24,72].some(t=>Math.abs(x-t)<2.5+m)&&z>146&&z<190))return true;
 return false;
 }
 function rng(seed){return()=>(seed=(seed*16807)%2147483647)/2147483647}
@@ -577,7 +579,7 @@ function signTex(text,bg,fg,sub){
 const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');
 g.fillStyle=bg;g.fillRect(0,0,512,128);
 g.fillStyle='rgba(255,255,255,.12)';g.fillRect(0,0,512,26);
-g.strokeStyle=fg;g.lineWidth=6;g.strokeRect(6,6,500,116);
+g.strokeStyle='#ffffff';g.lineWidth=6;g.strokeRect(6,6,500,116);
 g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=2;g.strokeRect(14,14,484,100);
 g.fillStyle=fg;g.font='bold 40px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';
 g.fillText(text,256,sub?50:66,464);
@@ -606,13 +608,13 @@ const dots=type==='dirt'?['#6f5434','#a58a63','#9a9a95','#5a4429']:['rgba(255,25
 for(let i=0;i<340;i++){g.fillStyle=dots[Math.floor(Math.random()*dots.length)];const s=type==='dirt'?3:2;g.fillRect(Math.random()*128,Math.random()*128,s,s)}
 if(plain)return new THREE.CanvasTexture(c);
 const bar=(col,x,y,w,h)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
-if(type==='main'){bar('#f7b500',61,12,6,50);bar('#ffffff',5,0,3,128);bar('#ffffff',120,0,3,128)}
-else if(type==='freeway'){bar('#f7b500',59,0,3,128);bar('#f7b500',66,0,3,128);for(const y of [0,64]){bar('#ffffff',30,y+8,3,34);bar('#ffffff',96,y+8,3,34)}bar('#ffffff',4,0,3,128);bar('#ffffff',121,0,3,128)}
+if(type==='main'){bar('#ffffff',61,12,6,50);bar('#ffffff',5,0,3,128);bar('#ffffff',120,0,3,128)}
+else if(type==='freeway'){bar('#ffffff',59,0,3,128);bar('#ffffff',66,0,3,128);for(const y of [0,64]){bar('#ffffff',30,y+8,3,34);bar('#ffffff',96,y+8,3,34)}bar('#ffffff',4,0,3,128);bar('#ffffff',121,0,3,128)}
 else if(type==='residential'){bar('rgba(255,255,255,.55)',63,14,3,36)}
 else if(type==='downtown'){bar('#ffffff',62,10,4,44);bar('#ffffff',6,0,3,128);bar('#ffffff',119,0,3,128);bar('rgba(200,40,40,.35)',9,0,18,128);bar('rgba(200,40,40,.35)',101,0,18,128)}
-else if(type==='rural'){bar('rgba(247,181,0,.5)',62,20,4,40);for(let i=0;i<6;i++)bar('rgba(0,0,0,.12)',Math.random()*100,Math.random()*110,24,14)}
+else if(type==='rural'){bar('rgba(255,255,255,.55)',62,20,4,40);for(let i=0;i<6;i++)bar('rgba(0,0,0,.12)',Math.random()*100,Math.random()*110,24,14)}
 else if(type==='dirt'){bar('rgba(60,40,20,.35)',34,0,16,128);bar('rgba(60,40,20,.35)',78,0,16,128);bar('rgba(90,120,50,.4)',60,0,8,128)}
-else{bar('#f7b500',4,0,5,128);bar('#f7b500',119,0,5,128);for(let x=0;x<128;x+=16)bar((x/16)%2?'#f7b500':'#222222',x,100,16,10)}
+else{bar('#ffffff',4,0,5,128);bar('#ffffff',119,0,5,128);for(let x=0;x<128;x+=16)bar((x/16)%2?'#ffffff':'#222222',x,100,16,10)}
 return new THREE.CanvasTexture(c);
 }
 function plainTex(type){const k=type+'p';if(!ROAD_TEX[k])ROAD_TEX[k]=makeRoadBase(type,true);const t=ROAD_TEX[k].clone();t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(.5,.5);return t}
@@ -630,8 +632,6 @@ spot:{id:'flat',name:"Aru's Flat",x:-24,z:12,items:[
 {id:'kurta',label:'Wear Red Kurta',desc:'Change into a festive red kurta.',cost:0,needs:'rent'},
 {id:'hoodie',label:'Wear Green Hoodie',desc:'Change into a casual green hoodie.',cost:0,needs:'rent'},
 {id:'neta',label:'Wear White Kurta',desc:'Change into a crisp white neta kurta.',cost:0,needs:'rent'},
-{id:'vardi',label:'Wear Khaki Vardi',desc:'Change into an official khaki uniform.',cost:0,needs:'rent'},
-{id:'racer',label:'Wear F1 Racing Suit',desc:'Change into a red racing suit.',cost:0,needs:'rent'}
 ]}
 });
 const POLICE_R=[80,-11];
@@ -720,7 +720,7 @@ const L=[];
 const H=(z,w,t1,t2,t3)=>{seg(L,true,z,w,-240,-138,t1);seg(L,true,z,w,-138,138,t2);seg(L,true,z,w,138,240,t3)};
 H(0,12,'industrial','main','downtown');H(-48,8,'industrial','main','downtown');H(96,8,'industrial','residential','downtown');H(144,8,'industrial','rural','downtown');H(192,8,'industrial','dirt','downtown');
 const V=(x,w,t1,t2)=>{seg(L,false,x,w,-48,138,t1);seg(L,false,x,w,138,240,t2)};
-V(0,12,'main','rural');V(48,8,'residential','dirt');V(-48,8,'residential','dirt');V(96,14,'freeway','freeway');V(-96,14,'freeway','freeway');
+V(0,12,'main','rural');V(48,8,'residential','dirt');V(-48,8,'residential','dirt');
 [144,192].forEach(x=>{seg(L,false,x,8,-48,240,'downtown');seg(L,false,-x,8,-48,240,'industrial')});
 seg(L,true,42,6,-80,80,'residential');
 [-72,-24,24,72].forEach(x=>seg(L,false,x,5,148,188,'dirt'));
@@ -748,14 +748,6 @@ const b=new THREE.Mesh(new THREE.PlaneGeometry(hz*2,2.4),mt);b.rotation.set(-Mat
 });
 }));
 }
-function buildGantries(){
-[[96,40,'NAYA NAGAR HIGHWAY'],[96,170,'NAYA NAGAR HIGHWAY'],[-96,40,'OLD FORT HIGHWAY'],[-96,170,'OLD FORT HIGHWAY']].forEach(q=>{
-const x=q[0],z=q[1];
-[-8.4,8.4].forEach(o=>{cyl(.25,.3,7,0x6b7280,x+o,3.5,z,scene,8);addBox(x+o,z,.7,.7)});
-block(17.4,.5,.6,0x6b7280,x,7,z);
-[0,Math.PI].forEach(r=>{const s=new THREE.Mesh(new THREE.PlaneGeometry(12,3),new THREE.MeshBasicMaterial({map:signTex(q[2],'#14532d','#ffffff','Fast Freeway')}));s.position.set(x,5.4,z+(r?-.35:.35));s.rotation.y=r;scene.add(s)});
-});
-}
 function buildRoadSigns(){
 [[7,150,'RURAL ROAD','#14532d','#ffffff','Khet Edge'],[53,160,'DIRT ROAD','#78350f','#fde047','Gravel track'],[149,8,'DOWNTOWN AVENUE','#1e3a8a','#ffffff','Rajmahal Heights'],[-149,8,'INDUSTRIAL ROAD','#374151','#fde047','Works area'],[53,25,'RESIDENTIAL STREET','#5b21b6','#ffffff','Drive slowly'],[7,47,'GULLY LANE','#5b21b6','#ffffff','Residential']].forEach(q=>{
 cyl(.08,.08,3.2,0x4b5563,q[0],1.6,q[1],scene,6);
@@ -778,7 +770,7 @@ function buildRoads(){
 const pr=ROAD_PRI[r[5]],mt=new THREE.MeshStandardMaterial({map:roadTex(r[3],r[5]),roughness:.9,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-(1+pr)*2});
 const m=new THREE.Mesh(new THREE.PlaneGeometry(r[2],r[3]),mt);m.rotation.set(-Math.PI/2,0,r[4]?Math.PI/2:0);m.position.set(r[0],pr*.0003+i*.00002,r[1]);m.receiveShadow=true;scene.add(m);
 });
-buildIntersections();buildCrosswalks();buildGantries();buildRoadSigns();
+buildIntersections();buildCrosswalks();buildRoadSigns();
 }
 const SHOPS=Object.freeze([
 {shop:true,t:'GULABI MITHAI',s:'Sweet treats, fresh every day',bg:'#9d174d',fg:'#fde047',x:-24,z:-24,w:16,st:4,c:0xe86a92},
@@ -816,6 +808,15 @@ const HOMES=Object.freeze([...HOMES_BASE,...genHomes()]);
 const DEV_HOME=Object.freeze({building:{t:"D",s:'DEV Home, Route 108',bg:'#1e3a8a',fg:'#ffffff',x:-114,z:-24,w:18,st:3,c:0xf06292,icon:'D'}});
 const MEERA_HOME=Object.freeze({building:{t:"M",s:'MEERA Home',bg:'#0f766e',fg:'#ffffff',x:-64,z:60,w:14,st:3,c:0x58a6c9,icon:'M'}});
 const ALL_BUILDINGS=Object.freeze([...SHOPS,FLAT.building,POLICE_STATION.building,HOSPITAL.building,AMMO_SHOP.building,DEV_HOME.building,MEERA_HOME.building]);
+const DOOR_LIGHTS=[],NIGHT_SHOP=new Set(['garage','chai','clothes','ammo']);let doorOpen=null;
+function shopsOpen(){const h=state.hour;return h>=7&&h<21}
+function updateDoorLights(){const o=shopsOpen();if(o===doorOpen)return;doorOpen=o;DOOR_LIGHTS.forEach(l=>l.ms.forEach(m=>m.color.setHex(l.always||o?0x4ade80:0xef4444)))}
+function doorLight(g,fz,dir,always){
+const a=new THREE.MeshBasicMaterial({color:0x4ade80}),b=new THREE.MeshBasicMaterial({color:0x4ade80,transparent:true,opacity:.28,depthWrite:false});
+const l=new THREE.Mesh(new THREE.SphereGeometry(.2,12,10),a),h=new THREE.Mesh(new THREE.SphereGeometry(.42,12,10),b);
+l.position.set(0,3.1,fz+dir*.22);h.position.copy(l.position);g.add(l,h);
+DOOR_LIGHTS.push({ms:[a,b],always});
+}
 function building(x,z,w,st,color,shop,rand){
 const g=new THREE.Group(),d=16,H=st*3.5,dir=z<0?1:-1,fz=dir*(d/2);
 const isPolice=shop&&shop.icon==='star',isHosp=shop&&shop.icon==='plus';
@@ -870,7 +871,7 @@ block(4.2,2.8,.22,0xe2e8f0,0,1.4,fz+dir*.06,g);
 block(3.7,2.4,.26,0xbae6fd,0,1.25,fz+dir*.08,g,{transparent:true,opacity:.65});
 block(.08,2.4,.3,0x64748b,0,1.25,fz+dir*.09,g);
 block(4.8,.16,1.5,0xf1f5f9,0,.08,fz+dir*.75,g);
-block(.32,1.1,.16,0xef4444,0,H+1.1,fz+dir*.1,g);
+doorLight(g,fz,dir,true);block(.32,1.1,.16,0xef4444,0,H+1.1,fz+dir*.1,g);
 block(1.1,.32,.16,0xef4444,0,H+1.1,fz+dir*.1,g);
 const hc=document.createElement('canvas');hc.width=512;hc.height=96;const hg=hc.getContext('2d');
 hg.font='900 64px system-ui,sans-serif';hg.textAlign='center';hg.textBaseline='middle';
@@ -885,6 +886,7 @@ block(3.0,2.2,.24,0xfef08a,0,1.15,fz+dir*.08,g,{transparent:true,opacity:.45});
 block(.08,2.2,.28,0x1e293b,0,1.15,fz+dir*.09,g);
 block(3.8,.14,1.2,shop.bg,0,2.65,fz+dir*.58,g);
 block(3.8,.2,1.0,0x475569,0,.1,fz+dir*.5,g);
+doorLight(g,fz,dir,false);
 }else if(shop){
 block(1.7,2.45,.2,0x291509,0,1.22,fz+dir*.06,g);
 block(1.42,2.28,.24,0x6b3a12,0,1.15,fz+dir*.08,g);
@@ -1091,6 +1093,11 @@ scene.add(light);
 lampLights.push(light);
 }
 }
+function relocateMeera(){
+const c=chars.find(q=>q.n==='Meera');
+if(c){c.m.position.set(-66,0,48.5);c.x=-66;c.z=48.5}
+if(meeraScooter){meeraScooter.mesh.position.set(-61.5,0,48.5);meeraScooter.mesh.rotation.y=0;meeraScooter.speed=0;meeraScooter.home={x:-61.5,z:48.5,r:0};meeraScooter.used=false}
+}
 function templeCheck(){
 const p=(active?active.mesh:player.mesh).position,inn=Math.abs(p.x)<3.6&&p.z<-56.8&&p.z>-64.2;
 if(inn!==state.inTemple){state.inTemple=inn;audio.bell()}
@@ -1115,8 +1122,8 @@ const crops=[0x7cb342,0xc0ca33,0x558b2f,0xd4b84a,0x689f38];
 for(let i=0;i<10;i++){const f=new THREE.Mesh(new THREE.PlaneGeometry(26,24),new THREE.MeshStandardMaterial({color:crops[i%5],roughness:1}));f.rotation.x=-Math.PI/2;f.position.set(-117+i*26,-.01,120);scene.add(f)}
 for(let i=0;i<8;i++){const f=new THREE.Mesh(new THREE.PlaneGeometry(34,36),new THREE.MeshStandardMaterial({color:crops[(i+2)%5],roughness:1}));f.rotation.x=-Math.PI/2;f.position.set(-168+i*48,-.01,168);scene.add(f)}
 const canal=new THREE.Mesh(new THREE.PlaneGeometry(600,4),new THREE.MeshStandardMaterial({color:0x4aa3c7,roughness:.2}));canal.rotation.x=-Math.PI/2;canal.position.set(0,-.004,104);scene.add(canal);
-[-192,-144,-96,-48,0,48,96,144,192].forEach(bx=>{
-const bw=bx===0?12:Math.abs(bx)===96?14:8;
+[-192,-144,-48,0,48,144,192].forEach(bx=>{
+const bw=bx===0?12:8;
 block(bw,.02,4.8,0x78350f,bx,.008,104);
 [-bw/2-.2,bw/2+.2].forEach(rx=>{
 block(.3,.45,4.8,0x9ca3af,bx+rx,.22,104);
@@ -1142,7 +1149,7 @@ let n=0,tries=0;
 while(n<240&&tries<5200){
 tries++;
 const x=(rand()-.5)*470,z=-60+rand()*300;
-if(onRoad(x,z,3)||boxes.some(b=>Math.abs(x-b.x)<b.hw+3&&Math.abs(z-b.z)<b.hd+3)||(Math.abs(x)<14&&z<-48)||KEYS.some(k=>Math.hypot(x-k[0],z-k[1])<4))continue;
+if(onRoad(x,z,3)||boxes.some(b=>Math.abs(x-b.x)<b.hw+3&&Math.abs(z-b.z)<b.hd+3)||(Math.abs(x)<14&&z<-48)||KEYS.some(k=>Math.hypot(x-k[0],z-k[1])<4)||LOTS.some(l=>Math.abs(x-l[0])<l[2]/2+3&&Math.abs(z-l[1])<l[3]/2+3))continue;
 const s=.85+rand()*.55,nearLake=z<-22,rural=z>108,pick=rand();
 if(nearLake||(pick<.2&&!rural)){
 const h=4.6*s;
@@ -1190,15 +1197,25 @@ rain.position.set(camTarget.x,0,camTarget.z);const a=rain.geometry.attributes.po
 for(let i=0;i<500;i++){let y=a.array[i*6+1]-dt*30;if(y<0)y+=25;a.array[i*6+1]=y;a.array[i*6+4]=y+.9}
 a.needsUpdate=true;
 }
+const LOTS=[[-96,-24,16,14],[96,60,14,14]];
+function buildParking(){
+const asph=new THREE.MeshStandardMaterial({color:0x3a3d44,roughness:.95});
+LOTS.forEach(l=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(l[2],l[3]),asph);m.rotation.x=-Math.PI/2;m.position.set(l[0],.03,l[1]);m.receiveShadow=true;scene.add(m)});
+[-102,-98,-94,-90].forEach(x=>block(.2,.02,10,0xf8fafc,x,.05,-24));
+[89.5,94,98,102.5].forEach(x=>block(.2,.02,11,0xf8fafc,x,.05,60));
+[[-103,-18,'HOSPITAL PARKING','#0f766e','#ffffff','Ambulances park here'],[89.4,53.6,'BUS PARKING','#7c2d12','#fde047','All buses park here']].forEach(q=>{
+cyl(.08,.08,3.2,0x4b5563,q[0],1.6,q[1],scene,6);
+const s=new THREE.Mesh(new THREE.PlaneGeometry(3.4,.9),new THREE.MeshBasicMaterial({map:signTex(q[2],q[3],q[4],q[5]),side:THREE.DoubleSide}));s.position.set(q[0],3.2,q[1]);scene.add(s);addBox(q[0],q[1],.5,.5)});
+}
 function buildWorld(){
 const rand=rng(7);
-buildSky();buildGround();buildRoads();buildBuildings(rand);buildGate();buildTemple();buildGarage();buildMarket();buildLamps();buildStreetArt();buildFarLamps();buildPoliceYard();buildBarricades();buildNature(rand);buildSmoke();buildWaypoint();
+buildSky();buildGround();buildRoads();buildBuildings(rand);buildGate();buildTemple();buildGarage();buildMarket();buildLamps();buildStreetArt();buildFarLamps();buildPoliceYard();buildBarricades();buildParking();buildNature(rand);buildSmoke();buildWaypoint();
 }
 const CHARS=Object.freeze([
-{n:'Meera',hi:'Hi Aru! Mind the cows today.',x:-12,z:42,c:0x2f9e9e,p:0x1e3a8a,s:0xc58a5a,h:0x1a1a1a,o:{f:1,age:'adult',style:'kurta',long:1,trim:0xfef08a,dup:0xf7b500}},
+{n:'Meera',hi:'Hi Aru! Mind the cows today.',x:-12,z:60,c:0x2f9e9e,p:0x1e3a8a,s:0xc58a5a,h:0x1a1a1a,o:{f:1,age:'adult',style:'kurta',long:1,trim:0xfef08a,dup:0xf7b500}},
 {n:'Iqbal Uncle',hi:'The garage is busy today, Aru.',x:10,z:14,c:0xd9d4c5,p:0x4b5563,s:0xa8683a,h:0xdddddd,o:{age:'old',style:'kurta',long:1,trim:0xfef08a,cap:0xffffff,glasses:1}},
 {n:'Tara',hi:'Need anything? I can find it for you.',x:30,z:-12,c:0xe4452b,p:0x7c2d12,s:0xc58a5a,h:0x1a1a1a,o:{f:1,skirt:0x7c2d12,dup:0xf7b500}},
-{n:'Dev',hi:'Route 108 never sleeps!',x:12,z:36,c:0x3b82f6,p:0x1f2937,s:0xa8683a,h:0x1a1a1a,o:{style:'jacket',inner:0xf8fafc,stache:1,cap:0x1d4ed8}},
+{n:'Dev',hi:'Route 108 never sleeps!',x:-114,z:-12,c:0x3b82f6,p:0x1f2937,s:0xa8683a,h:0x1a1a1a,o:{style:'jacket',inner:0xf8fafc,stache:1,cap:0x1d4ed8}},
 {n:'Bunty',hi:'Race me any time, mechanic.',x:-12,z:-9,c:0x8e44ad,p:0x111827,s:0xd9a577,h:0x3b2412,o:{age:'teen',style:'hoodie',cap:0x111827,short:1,shoe:0xffffff}},
 {n:'Raju Bhai',hi:'Need a taxi job? Just ask me.',x:-34,z:-8,c:0xf59e0b,p:0x1f2937,s:0xa8683a,h:0x1a1a1a,unlock:2,o:{stache:1,vest:0x374151,glasses:1}},
 {n:'Pappan',hi:'That old auto still runs like a dream.',x:15,z:13,c:0x1d4ed8,p:0x374151,s:0xa8683a,h:0x555555,unlock:4,o:{age:'old',cap:0x6b7280,stache:1,short:1}},
@@ -1226,16 +1243,6 @@ block(.025,.3,.03,0xf8fafc,.07,.53,.17,spine);
 }else if(o.style==='kurta'){
 block(.07,.42,.03,o.trim||0xfef08a,0,.48,.165,spine);
 block(.26,.07,.34,o.trim||0xfef08a,0,.71,0,spine);
-}else if(o.style==='vardi'){
-block(.18,.04,.34,0x78350f,-.22,.74,0,spine);
-block(.18,.04,.34,0x78350f,.22,.74,0,spine);
-block(.14,.15,.03,shirt,-.15,.48,.165,spine);
-block(.14,.15,.03,shirt,.15,.48,.165,spine);
-block(.06,.76,.03,0x451a03,0,.38,.165,spine);
-block(.06,.76,.03,0x451a03,0,.38,-.165,spine);
-}else if(o.style==='racer'){
-block(tw+.02,.14,.34,0xf8fafc,0,.45,0,spine);
-block(tw+.02,.08,.34,0x111827,0,.34,0,spine);
 }else{
 block(.26,.07,.34,0xf8fafc,0,.71,0,spine);
 block(.13,.14,.03,shirt,-.14,.46,.165,spine);
@@ -1337,8 +1344,6 @@ const OUTFITS=Object.freeze([
 {id:'kurta',n:'Red kurta',top:0xe4452b,pants:0xf5f0e6,long:1,trim:0xfef08a},
 {id:'hoodie',n:'Green hoodie',top:0x16a34a,pants:0x374151},
 {id:'neta',n:'White kurta',top:0xf8fafc,pants:0xf1f5f9,long:1,trim:0xf97316},
-{id:'vardi',n:'Khaki vardi',top:0xb48a5a,pants:0x9a7246,capCol:0x854d0e},
-{id:'racer',n:'F1 suit',top:0xdc2626,pants:0xdc2626}
 ]);
 const AGES=Object.freeze(['teen','adult','old']);
 function buildPlayerBody(){
@@ -1348,7 +1353,7 @@ f:L.girl,age:L.age,style:ot.id,long:ot.long,short:ot.short,
 inner:ot.inner,trim:ot.trim,
 dup:L.girl&&ot.long?0xf7b500:0,
 stache:!L.girl&&L.age==='old',
-cap:(ot.id==='vardi'||L.cap)?(ot.capCol||0xe4452b):0,
+cap:L.cap?0xe4452b:0,
 glasses:L.glasses
 });
 }
@@ -1362,6 +1367,7 @@ const h=buildPlayerBody();h.g.position.set(0,0,66);h.g.rotation.y=Math.PI;scene.
 player={mesh:h.g,h,ph:0,vy:0,ground:true,atk:0,wm:null,vel:0,turn:0,phase:0,pose:{},combo:0,move:null,fightIdle:9,land:0,dir:V3(0,0,-1)};equipVisual();
 }
 function animateAru(dt){
+const m0=player.mesh,b0=m0.userData.bs;if(b0&&m0.scale.x!==b0){m0.scale.setScalar(b0);const h0=player.h;h0.lL.visible=h0.lR.visible=h0.hem.visible=true}
 const p=player,h=p.h,P=p.pose,m=p.move,sp=Math.abs(p.vel),air=p.ground?0:1,tm=clock.elapsedTime;
 const walk=clamp(sp/6,0,1),run=clamp((sp-6)/3.5,0,1),fight=clamp(1-p.fightIdle/3.5,0,1)*(1-air),aim=state.weapon!=='fist'&&state.weapon!=='grenade'?clamp(1-p.fightIdle/3,0,1):0;
 p.phase+=dt*(walk*7.5+run*4.5);
@@ -1421,9 +1427,21 @@ bounds(player.mesh.position,2);
 if(player.down>0){player.down-=dt;if(player.rag)stepRagdoll(player,dt);return}
 if(player.rag)endRagdoll(player);
 }
+function makeUmbrella(p){
+const g=new THREE.Group(),c=[0xe4452b,0x2563eb,0x111827,0x16a34a,0xf7b500,0x7c3aed][Math.floor(Math.random()*6)];
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.95,6),mat(0x374151));pole.position.set(.25,1.5,.1);
+const top=new THREE.Mesh(new THREE.ConeGeometry(.62,.26,10),mat(c));top.position.set(.25,2.02,.1);
+g.add(pole,top);p.m.add(g);return g;
+}
 function updateLife(dt,tm){
 const pp=(active?active.mesh:player.mesh).position;
+const wet=state.rainK>.25,dark=(state.night||0)>.5;
 people.forEach(p=>{
+if(p.st===undefined)p.st=Math.random();
+const away=(p.gone||p.down<=0)&&((wet&&p.st<.8)||(dark&&p.st<.85)),far=Math.hypot(p.m.position.x-pp.x,p.m.position.z-pp.z)>(p.gone?20:16);
+if(!p.gone&&away&&(far||state.rainK>.7||(state.night||0)>.8)){p.gone=true;p.m.visible=false;p.down=9e9}
+else if(p.gone&&!away&&far){p.gone=false;p.m.visible=true;p.down=0}
+if(p.gone)return;
 if(p.down>0){p.down-=dt;if(p.rag)stepRagdoll(p,dt);return}
 if(p.rag){
 endRagdoll(p);
@@ -1436,8 +1454,10 @@ const mult=p.flee>0?(p.flee-=dt,2.3):1;
 p.t+=p.spd*mult*dt/p.len;const u=((p.t%2)+2)%2,k=u<1?u:2-u,sg=u<1?1:-1;
 p.m.position.lerpVectors(p.a,p.b,k);p.m.rotation.y=Math.atan2((p.b.x-p.a.x)*sg,(p.b.z-p.a.z)*sg);
 p.ph+=dt*p.spd*mult*4.5;swing(p.h,p.ph,.6*Math.min(1.5,mult));p.m.position.y=Math.abs(Math.sin(p.ph))*.04*mult;
+if(wet){if(!p.umb)p.umb=makeUmbrella(p);p.umb.visible=true;p.h.aR.rotation.x=-1.25;p.h.eR.rotation.x=-.4}else if(p.umb)p.umb.visible=false;
 });
-chars.forEach(c=>{const vis=(c.u>0&&state.done.size>=c.u)||state.met.has(c.n);if(c.m.visible!==vis)c.m.visible=vis;const dx=pp.x-c.m.position.x,dz=pp.z-c.m.position.z;if(Math.hypot(dx,dz)<9)c.m.rotation.y=Math.atan2(dx,dz);const w=Math.sin(tm*2+c.o)*.08;c.h.aR.rotation.x=w;c.h.aL.rotation.x=-w});
+const cs=state.mission?state.mission.m.stages[state.mission.i]:null;
+chars.forEach(c=>{const need=!!cs&&cs.w===c.n&&Math.hypot(cs.p[0]-c.x,cs.p[1]-c.z)<14;if(need)c.keep=tm+10;const vis=need||(!!c.keep&&tm<c.keep);if(c.m.visible!==vis)c.m.visible=vis;const dx=pp.x-c.m.position.x,dz=pp.z-c.m.position.z;if(Math.hypot(dx,dz)<9)c.m.rotation.y=Math.atan2(dx,dz);const w=Math.sin(tm*2+c.o)*.08;c.h.aR.rotation.x=w;c.h.aL.rotation.x=-w});
 cows.forEach(c=>{
 c.t+=dt;const a=c.t*.15;let tx=c.home.x+Math.sin(a)*2.2,tz=c.home.z+Math.cos(a*.8)*1.6;
 const dx=tx-pp.x,dz=tz-pp.z,d=Math.hypot(dx,dz);
@@ -1660,16 +1680,18 @@ else[-1,1].forEach(sd=>{lamps.head.push(lamp(0xfff4c2,0xd8d8c0,sd*lt.w,lt.y,lt.f
 [1,-1].forEach(sd=>{const side=sd>0?lamps.sigL:lamps.sigR;side.push(lamp(0xff9a00,0xb36b00,sd*lt.sw,lt.y-.14,lt.f-.02,.16),lamp(0xff9a00,0xb36b00,sd*lt.sw,ty-.1,lt.r+.02,.16))});
 const px=HANDLING[kind].ex,pipe=cyl(.05,.05,.3,0x4b5563,px[0],px[1],px[2]+.08,g,8);pipe.rotation.x=Math.PI/2;
 g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
-const v={mesh:g,kind,lamps,wheels:wh,steer:0,L:HANDLING[kind].L,lean:HANDLING[kind].lean,seat:d.seat,pm:d.paint.map(i=>ms[i]),name:d.name,max:d.max,acc:d.acc,r:d.r,speed:0};vehicles.push(v);return v;
+const v={mesh:g,kind,lamps,wheels:wh,steer:0,L:HANDLING[kind].L,lean:HANDLING[kind].lean,seat:d.seat,pm:d.paint.map(i=>ms[i]),name:d.name,max:d.max,acc:d.acc,r:d.r,speed:0,home:{x,z,r:rot},used:false,away:0};vehicles.push(v);return v;
 }
 function nearVehicle(){let best=null,bd=4;vehicles.forEach(v=>{const d=player.mesh.position.distanceTo(v.mesh.position);if(d<bd){bd=d;best=v}});return best}
+const SIT=Object.freeze({car:.79,coupe:.67,ambulance:.8,truck:.85,suv:.95});
 function seatPlayer(){
 const r=active.mesh.rotation.y,o=V3(active.seat[0],0,active.seat[2]).applyAxisAngle(V3(0,1,0),r),p=active.mesh.position,h=player.h;
 player.mesh.position.set(p.x+o.x,active.seat[1],p.z+o.z);player.mesh.rotation.y=r;player.mesh.rotation.z=active.mesh.rotation.z;
-h.lL.rotation.x=h.lR.rotation.x=-1.4;h.kL.rotation.x=h.kR.rotation.x=1.3;h.aL.rotation.x=h.aR.rotation.x=-.85;h.eL.rotation.x=h.eR.rotation.x=-.45;
+const sf=SIT[active.kind],pm=player.mesh,bs=pm.userData.bs||(pm.userData.bs=pm.scale.x);pm.scale.setScalar(bs*(sf||1));h.lL.visible=h.lR.visible=h.hem.visible=!sf;h.lL.rotation.x=h.lR.rotation.x=-1.4;h.kL.rotation.x=h.kR.rotation.x=1.3;h.aL.rotation.x=h.aR.rotation.x=-.85;h.eL.rotation.x=h.eR.rotation.x=-.45;
 h.spine.rotation.set(.04,0,0);h.hips.rotation.y=0;h.hips.position.y=.7;h.head.rotation.x=0;player.pose={};
 }
 function updateVehicle(v,dt,ghost){
+if(!ghost){v.ac=(v.ac||0)+((v.speed-(v.ps||0))/Math.max(dt,.001)-(v.ac||0))*Math.min(1,6*dt);v.ps=v.speed}
 if(!ghost){
 if(keys.up)v.speed=Math.min(v.speed+v.acc*dt,v.max);
 else if(keys.down)v.speed=Math.max(v.speed-v.acc*(v.speed>0?1.8:.6)*dt,-v.max*.35);
@@ -1689,7 +1711,7 @@ v.speed*=1-Math.abs(ang)*.25*dt;
 v.wheels.forEach(w=>{w.sp.rotation.x+=v.speed*dt/w.r;if(w.front)w.pv.rotation.y=ang});
 v.mesh.rotation.z+=(v.lean*v.steer*ratio-v.mesh.rotation.z)*Math.min(1,6*dt);
 const r=v.mesh.rotation.y;v.mesh.position.x+=Math.sin(r)*v.speed*dt;v.mesh.position.z+=Math.cos(r)*v.speed*dt;
-const sp=Math.abs(v.speed),onBridge=Math.abs(v.mesh.position.z-104)<2.2&&[-192,-144,-96,-48,0,48,96,144,192].some(bx=>Math.abs(v.mesh.position.x-bx)<(bx===0?6:Math.abs(bx)===96?7:4));
+const sp=Math.abs(v.speed),onBridge=Math.abs(v.mesh.position.z-104)<2.2&&[-192,-144,-48,0,48,144,192].some(bx=>Math.abs(v.mesh.position.x-bx)<(bx===0?6:4));
 if(onBridge&&sp>6&&v.mesh.position.y<=.02){v.vy=Math.min(4.2,sp*.13);audio.thud()}
 if(v.mesh.position.y>0||(v.vy||0)>0){v.vy=(v.vy||0)-22*dt;v.mesh.position.y=Math.max(0,v.mesh.position.y+v.vy*dt);if(v.mesh.position.y===0)v.vy=0}
 v.mesh.rotation.x=-clamp((v.vy||0)*.04,-.18,.18);
@@ -1727,7 +1749,7 @@ if(!on)return;
 const r=active.mesh.rotation.y,fx=Math.sin(r),fz=Math.cos(r),p=active.mesh.position;
 headSpot.position.set(p.x+fx*2,1.1,p.z+fz*2);headSpot.target.position.set(p.x+fx*30,0,p.z+fz*30);
 }
-const ROAD_X=[-192,-144,-96,-48,0,48,96,144,192],ROAD_Z=[-48,0,96,144,192];
+const ROAD_X=[-192,-144,-48,0,48,144,192],ROAD_Z=[-48,0,96,144,192];
 const blocks=[];
 function roadNode(x,z){let b=null,bd=1e9;ROAD_X.forEach((rx,i)=>ROAD_Z.forEach((rz,j)=>{const d=Math.hypot(x-rx,z-rz);if(d<bd){bd=d;b=[i,j]}}));return b}
 function roadPath(a,b){
@@ -2045,17 +2067,17 @@ if(state.lost>8){state.lost=0;setWanted(state.wanted-1);ping(state.wanted?'You a
 }
 const MISSIONS=Object.freeze([
 {id:1,icon:'',name:"Back to Nayapur",story:"You are home from the city. Walk to the garage and say hello on the way. Uncle Iqbal wrote that he needs you.",time:0,pay:300,intro:{w:"Aru",s:"Home at last. Uncle Iqbal wrote that he needs me."},outro:{w:"Iqbal Uncle",s:"The notice says our garage may close. We need money, and we need proof. Let us start small."},clue:"A city notice on the garage door says the lane may be cleared for a new road.",stages:[
-{p:[-12,42],t:"Say hello to Meera",w:"Meera",s:"Welcome back, Aru! Go and see Iqbal Uncle. He has looked worried all week."},
-{p:[12,36],t:"Say hello to Dev",w:"Dev",s:"Straight to the garage, Aru. Strange men have been walking the lanes with maps."},
+{p:[-12,60],t:"Say hello to Meera",w:"Meera",s:"Welcome back, Aru! Go and see Iqbal Uncle. He has looked worried all week."},
+{p:[-114,-12],t:"Say hello to Dev",w:"Dev",s:"Straight to the garage, Aru. Strange men have been walking the lanes with maps."},
 {p:[8,13],t:"Meet Iqbal Uncle at the garage",w:"Iqbal Uncle",s:"Aru, my dear! Look at this notice on the door. The city wants to clear our lane for a new road."}]},
 {id:2,icon:'',name:"Parts on the Run",story:"The garage needs money to stay open. A customer is waiting for a gear part. Get it from Tara and be quick.",time:70,pay:600,intro:{w:"Iqbal Uncle",s:"Every rupee counts now. Get the gear part from Tara before the customer leaves."},outro:{w:"Iqbal Uncle",s:"Men with tape at Tara's shop, and a notice on my door. Something is going on. Ask around."},clue:"Men with measuring tapes were seen at the bazaar.",stages:[
 {p:[30,-12],t:"Get the gear part from Tara",w:"Tara",s:"Here you go! Tell Iqbal Uncle, men with measuring tapes came to my shop too."},
 {p:[8,13],t:"Bring the part to Iqbal Uncle",w:"Iqbal Uncle",s:"Perfect timing. The customer paid in full. The garage lives another week."}]},
 {id:3,icon:'',name:"The Missing Tiffin",story:"Meera lost her lunchbox near the lanes. Find it, and keep your eyes open for anything odd.",time:0,pay:500,intro:{w:"Meera",s:"Aru, please help! My tiffin is lost somewhere near the lanes."},outro:{w:"Aru",s:"Red marks on our lane. This is no accident."},clue:"A torn map has the gully marked in red.",stages:[
-{p:[-12,42],t:"Ask Meera what happened",w:"Meera",s:"I lost my tiffin near the lanes. Can you help me find it?"},
+{p:[-64,48.5],t:"Ask Meera what happened",w:"Meera",s:"I lost my tiffin near the lanes. Can you help me find it?"},
 {p:[-24,-12],t:"Ask at Gulabi Sweets",w:"Sweet seller",s:"A steel tiffin? Try the west road. A cow was nearby."},
 {p:[-48,40],t:"Look near the cow on the west road",w:"Aru",s:"Found it! The cow was guarding it. And there is a torn map with our lane marked in red."},
-{p:[-12,42],t:"Return the tiffin to Meera",w:"Meera",s:"My tiffin! And what is this map? Show it to Iqbal Uncle."}]},
+{p:[-64,48.5],t:"Return the tiffin to Meera",w:"Meera",s:"My tiffin! And what is this map? Show it to Iqbal Uncle."}]},
 {id:4,icon:'',name:"Auto Fare",story:"Pappan fixed the old auto. Take Mrs. Verma to the hospital, then to the temple. Listen to what people say.",time:100,pay:700,need:'auto',intro:{w:"Pappan",s:"The auto is ready, Aru. Mrs. Verma is waiting at Gulabi Sweets."},outro:{w:"Aru",s:"The lake and the temple are marked too. They want all of it."},clue:"The temple and the lake are marked on the plan too.",stages:[
 {p:[-24,-12],t:"Pick up Mrs. Verma at Gulabi Sweets",w:"Mrs. Verma",s:"Thank you for coming, beta. Please take me to the hospital."},
 {p:[-80,-12],t:"Take her to City Hospital",w:"Mrs. Verma",s:"My knee check-up! Now please take me to the temple."},
@@ -2063,7 +2085,7 @@ const MISSIONS=Object.freeze([
 {id:5,icon:'',name:"Monsoon Rescue",story:"Heavy rain has flooded the west lanes. Ride a scooter, avoid the puddles, and bring supplies to your neighbours.",time:80,pay:900,need:'scooter',rain:true,intro:{w:"Iqbal Uncle",s:"The rain is bad on the west side. Take the scooter and help our neighbours."},outro:{w:"Iqbal Uncle",s:"The lane trusts you now, Aru. They will come when we call them together."},clue:"The west lane trusts you and wants the city to fix their drain.",stages:[
 {p:[-38,10],t:"Deliver blankets to the first home",w:"Neighbour",s:"Thank you! We were getting cold. The city promised to fix our drain, but nobody came."},
 {p:[-56,44],t:"Deliver hot chai on the west side",w:"Neighbour",s:"Chai in this rain? You are an angel. We will remember this."},
-{p:[-12,42],t:"Deliver food to Meera's family",w:"Meera",s:"Mummy says thank you! She will tell the whole lane about you."}]},
+{p:[-64,48.5],t:"Deliver food to Meera's family",w:"Meera",s:"Mummy says thank you! She will tell the whole lane about you."}]},
 {id:6,icon:'',name:"Race Around the Chowk",story:"Bunty is hosting a friendly scooter race. Win it, and the young riders will carry your news across the city.",time:55,pay:1000,need:'scooter',intro:{w:"Bunty",s:"Race me, mechanic! Show the city who the best rider in Nayapur is."},outro:{w:"Bunty",s:"Every scooter rider in Nayapur is with you now. Just say the word."},clue:"The scooter riders will spread the word fast.",stages:[
 {p:[48,0],t:"Race to the east crossing"},{p:[48,-48],t:"Race to the lake road"},{p:[0,-48],t:"Race along the lake road"},
 {p:[-12,-9],t:"Finish at Bunty",w:"Bunty",s:"Not bad, mechanic! My riders will spread the word about the gully."}]},
@@ -2078,8 +2100,8 @@ const MISSIONS=Object.freeze([
 {p:[10,10],t:"Drop Zoya at the garage",w:"Zoya",s:"Keep this quiet until we have proof. Without papers, nobody will believe us."}]},
 {id:9,icon:'',name:"A Plan for the Gully",story:"Zoya needs real voices for her report. Listen to your neighbours and bring their stories to Uncle Iqbal.",time:0,pay:800,intro:{w:"Zoya",s:"My report needs real voices, Aru. Ask your neighbours what they will lose."},outro:{w:"Iqbal Uncle",s:"Everyone loses something. Now let us bring the whole gully together at the lake."},clue:"Every neighbour has something to lose: shops, lanes and bus routes.",stages:[
 {p:[30,-12],t:"Listen to Tara",w:"Tara",s:"The plan shows no bazaar at all. Where do we go?"},
-{p:[-12,42],t:"Listen to Meera",w:"Meera",s:"Our lane is missing from the plan too."},
-{p:[12,36],t:"Listen to Dev",w:"Dev",s:"Nobody asked the bus drivers either."},
+{p:[-64,48.5],t:"Listen to Meera",w:"Meera",s:"Our lane is missing from the plan too."},
+{p:[-114,-12],t:"Listen to Dev",w:"Dev",s:"Nobody asked the bus drivers either."},
 {p:[8,13],t:"Share the stories with Iqbal Uncle",w:"Iqbal Uncle",s:"Good work, Aru. These stories are our strength."}]},
 {id:10,icon:'',name:"Bus Route 108",story:"Dev lends you his city bus. Pick up your neighbours and bring them to a meeting at the lake.",time:140,pay:1400,need:'bus',intro:{w:"Dev",s:"Take my bus, Aru. Route 108 will carry the whole gully today."},outro:{w:"Iqbal Uncle",s:"The whole gully stands together. Now we need papers that prove we are right."},clue:"The whole gully agreed to stand together.",stages:[
 {p:[80,48],t:"Start the route at the bus depot",w:"Kaveri Didi",s:"Route 108 is yours today. Bring everyone to the lake."},
@@ -2117,7 +2139,7 @@ function begin(m){
 m.stages.forEach(q=>{if(q.w)state.met.add(q.w)});
 state.mission={m,i:0,t:m.time||Infinity,go:false};state.lastId=m.id;ensureVehicle(m.need);
 if(m.intro){speech.say(m.intro.w,m.intro.s);setSub(m.intro.w+': '+m.intro.s,5200)}
-$('tracker').classList.remove('hidden');$('steps').classList.remove('hidden');setText($('mTitle'),m.odd?m.name:'Level '+m.id+' • '+m.name);showStep();
+$('tracker').classList.toggle('hidden',!m.time);$('steps').classList.remove('hidden');showStep();
 const tmr=$('timer');tmr.classList.toggle('hidden',!m.time);if(m.time)setText(tmr,fmtTime(m.time));setBeam(m.stages[0].p);
 }
 let bannerT=null;
@@ -2171,7 +2193,7 @@ const line=st.s?st.w+': '+st.s:'';if(st.s){speech.say(st.w,st.s);setSub(line,520
 if(s.i>=s.m.stages.length){
 state.cash+=s.m.pay;phNote((s.m.odd?'Side job: ':'Level '+s.m.id+': ')+s.m.name,'pay');money();
 let extra='';
-if(!s.m.odd){state.done.add(s.m.id);extra=checkUnlocks()}else state.stats.jobs++;
+if(!s.m.odd){state.done.add(s.m.id);extra=checkUnlocks()}else state.stats.jobs++;if(s.m.id===1)relocateMeera();
 showBanner('MISSION PASSED!','+₹'+s.m.pay.toLocaleString('en-IN')+(extra?' • '+extra:''),true);
 ping('Mission passed! +₹'+s.m.pay.toLocaleString('en-IN')+(extra?'  •  '+extra:''));
 endMission();
@@ -2180,11 +2202,10 @@ if(!dm.odd){
 if(dm.clue)setTimeout(()=>ping('New clue: '+dm.clue,'Story'),1800);
 if(state.done.size<MISSIONS.length){
 setTimeout(()=>{if(dm.outro&&!state.mission){speech.say(dm.outro.w,dm.outro.s);setSub(dm.outro.w+': '+dm.outro.s,5600)}},5400);
-setTimeout(()=>{const nx=MISSIONS.find(q=>!state.done.has(q.id));if(nx&&!state.mission)ping('Next chapter is ready: '+nx.name+'. Open your Taskboard.','Taskboard')},11200);
 }
 }
 if(state.done.size===MISSIONS.length&&!state.ended){state.ended=true;setTimeout(()=>openScreen('endScreen'),2400)}
-}else{setBeam(s.m.stages[s.i].p);showStep();ping('Next step: '+s.m.stages[s.i].t)}
+}else{setBeam(s.m.stages[s.i].p);showStep()}
 }
 }
 const SPOTS=Object.freeze([
@@ -2204,7 +2225,7 @@ function heal(n){state.health=Math.min(100,state.health+n);hp()}
 function nearSpot(){const p=player.mesh.position;return SPOTS.find(q=>Math.hypot(p.x-q.x,p.z-q.z)<3.6)}
 function nearChar(){const p=player.mesh.position;return chars.find(c=>c.m.visible&&Math.hypot(p.x-c.m.position.x,p.z-c.m.position.z)<3)}
 function exitVehicle(){
-const v=active,r=v.mesh.rotation.y,p=v.mesh.position,sp=Math.abs(v.speed);
+const v=active,r=v.mesh.rotation.y,p=v.mesh.position,sp=Math.abs(v.speed);v.used=true;v.away=0;{const pm=player.mesh,h=player.h;pm.scale.setScalar(pm.userData.bs||1);h.lL.visible=h.lR.visible=h.hem.visible=true}
 const side=(COLLIDER[v.kind]?.r||1.4)+1.1;
 const lx=p.x+Math.cos(r)*side,lz=p.z-Math.sin(r)*side;
 const blocked=boxes.some(b=>Math.abs(lx-b.x)<b.hw+.6&&Math.abs(lz-b.z)<b.hd+.6)||inLocked(lx,lz);
@@ -2234,13 +2255,13 @@ if(v.rescue&&state.retry){startRide(v);return}
 if(vehLocked(v)){ping('The '+v.name+' unlocks after Level '+VEH_UNLOCK[v.kind]+'.');return}
 const p=player.mesh.position;
 player.mesh.rotation.y=Math.atan2(v.mesh.position.x-p.x,v.mesh.position.z-p.z);
-v.coast=false;active=v;
+v.coast=false;v.ps=v.speed;v.ac=0;active=v;
 if(v.kind==='ambulance')ping('Ambulance siren ready! Press horn to clear traffic.',2800);
 }
 function interactThing(){
 if(paused||active)return;
 const sp=nearSpot();
-if(sp){state.spot=sp;renderShop();openScreen('shopScreen');return}
+if(sp){if(NIGHT_SHOP.has(sp.id)&&!shopsOpen()){setSub(sp.name+' is closed right now. Come back in the morning.',3200);return}state.spot=sp;renderShop();openScreen('shopScreen');return}
 const c=nearChar();
 if(c){
 const p=player.mesh.position;
@@ -2303,7 +2324,7 @@ BULLET:()=>spawnFree('bike','The roadster bike rolls up with a loud thump.'),
 RICKSHAW:()=>spawnFree('auto','A black and yellow auto is waiting for you.'),
 KAALIPEELI:()=>spawnFree('taxi','A taxi pulls up beside you.'),
 SCOOTA:()=>spawnFree('scooter','A scooter is ready for you.'),
-TRUCKWALA:()=>spawnFree('truck','Horn OK Please! A heavy highway truck is ready.'),
+TRUCKWALA:()=>spawnFree('truck','Horn OK Please! A big heavy truck is ready.'),
 SEVA108:()=>spawnFree('ambulance','Siren wailing! An emergency ambulance pulled up.'),
 NETAJI:()=>spawnFree('suv','VIP convoy style! A white SUV is parked for you.'),
 DUGDUG:()=>spawnFree('bullet','Thump-thump! A Classic 350 cruiser is waiting.'),
@@ -2474,14 +2495,14 @@ return r<.6?'clear':r<.8?'fog':'cloudy';
 }
 function clockText(){const h=state.hour,hh=Math.floor(h)%24,mm=Math.floor(h%1*60);return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')}
 function updateTime(dt){
-state.hour=(state.hour+dt*24/DAY_SECONDS)%24;
+state.hour=(state.hour+dt*24/DAY_SECONDS)%24;updateDoorLights();
 const h=state.hour,hi=Math.floor(h);
 if(state.wxLock>0)state.wxLock-=dt;
 if(hi!==state.lastHour){state.lastHour=hi;if(!(state.wxLock>0)&&Math.random()<.55)state.wxT=pickWeather(h)}
 const forced=!!state.mission&&!!state.mission.m.rain,tw=WX[forced?'rain':state.wxT],k=Math.min(1,dt*.4);
 state.rainK+=(tw.rain-state.rainK)*k;state.fogD+=(tw.fog-state.fogD)*k;state.dim+=(tw.dim-state.dim)*k;
 const s=skyAt(h),night=1-clamp((s.l-.12)/.6,0,1),col=s.c.multiplyScalar(.4+.6*state.dim);
-scene.background.copy(col);scene.fog.color.copy(col);scene.fog.density=state.fogD*(1+night*.3);
+scene.background.copy(col);scene.fog.color.copy(col);scene.fog.density=state.fogD*(1+night*.3)*(600/camera.far);
 hemi.intensity=Math.max(.32,s.l*state.dim*1.05);
 const ang=(h-6)/12*Math.PI,up=Math.sin(ang);
 sunL.intensity=Math.max(0,up)*1.4*state.dim;sunL.color.setHex(h<8||h>17?0xffb070:0xfff0d8);
@@ -2505,16 +2526,16 @@ const icon=night>.6&&state.wxT==='clear'&&!forced?'Night':WX_ICON[forced?'rain':
 setText($('timeTag'),icon+' '+clockText());
 }
 const ZONES=Object.freeze({east:{name:'Rajmahal Heights',need:3},west:{name:'Purani Basti Works',need:6},south:{name:'Khet Edge Farms',need:9}});
-const VEH_UNLOCK=Object.freeze({auto:0,scooter:0,taxi:2,car:3,bike:6,bus:8});
+const VEH_UNLOCK=Object.freeze({auto:0,scooter:0,taxi:0,car:0,bike:0,bus:0});
 const NEED_NAME=Object.freeze({scooter:'scooter or bike',taxi:'taxi',auto:'auto',bus:'city bus'});
 const NEED_KINDS=Object.freeze({scooter:['scooter','bike'],taxi:['taxi'],auto:['auto'],bus:['bus']});
 function needOk(m){return !m.need||!!(active&&NEED_KINDS[m.need].includes(active.kind))}
 const UNLOCK_TEXT=Object.freeze({
-2:'The taxi is unlocked. Raju Bhai has taxi fares.',
-3:'Rajmahal Heights is open, and the hatchback car is unlocked.',
+2:'Raju Bhai has taxi fares for you.',
+3:'Rajmahal Heights is open.',
 4:'Pappan has auto fares for you.',
-6:'Purani Basti Works is open, and the roadster bike is unlocked.',
-8:'The city bus is unlocked.',
+6:'Purani Basti Works is open.',
+
 9:'Khet Edge Farms is open.',
 10:'Kaveri Didi has bus routes for you.',
 12:'Tara has courier jobs for you.'
@@ -2627,7 +2648,7 @@ g.fillStyle='#8f8458';g.fillRect(0,0,w,h);g.fillStyle='#8aa74e';g.fillRect(0,Z(1
 g.fillStyle='#2b86b0';g.fillRect(0,0,w,Math.max(0,Z(NORTH)));
 ROADS.forEach(r=>{g.fillStyle=ROAD_COL[r[5]];const rw=r[4]?r[3]:r[2],rh=r[4]?r[2]:r[3];g.fillRect(X(r[0])-rw*s/2,Z(r[1])-rh*s/2,rw*s,rh*s)});
 g.fillStyle='#b99a6a';ALL_BUILDINGS.forEach(b=>g.fillRect(X(b.x)-b.w*s/2,Z(b.z)-8*s,b.w*s,16*s));HOMES.forEach(b=>g.fillRect(X(b[0])-b[2]*s/2,Z(b[1])-8*s,b[2]*s,16*s));
-g.fillStyle='#f7d28a';g.fillRect(X(0)-5*s,Z(-61)-5*s,10*s,10*s);
+g.fillStyle='#4b4d55';LOTS.forEach(l=>g.fillRect(X(l[0])-l[2]*s/2,Z(l[1])-l[3]*s/2,l[2]*s,l[3]*s));g.fillStyle='#f7d28a';g.fillRect(X(0)-5*s,Z(-61)-5*s,10*s,10*s);
 g.fillStyle='#f7b500';g.fillRect(X(10)-4,Z(10)-4,8,8);
 if(full){
 g.font=(s<1.2?'bold 9px':'bold 11px')+' sans-serif';g.textAlign='center';g.fillStyle='#fff';
@@ -2695,8 +2716,9 @@ const q=[.75,1,Math.min(devicePixelRatio||1,2)][clamp(settings.quality,0,2)];
 renderer.setPixelRatio(q);renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=settings.shadows;
 sunL.castShadow=settings.shadows;
-$('radarWrap').classList.toggle('hidden',!settings.radar);
+$('radarWrap').classList.toggle('hidden',!settings.radar);applyDraw();
 }
+function applyDraw(){camera.far=140+settings.draw/100*460;camera.updateProjectionMatrix()}
 function sliderRow(label,key,min,max,apply,suffix){
 const r=mk('div','krow'),n=mk('span','',label),sf=suffix||'',v=mk('b','val',settings[key]+sf),i=document.createElement('input');
 i.type='range';i.min=String(min);i.max=String(max);i.step='1';i.value=String(settings[key]);
@@ -2765,7 +2787,7 @@ b.append(choiceRow('Camera view',VIEWS,()=>state.cam,v=>{state.cam=v}),sliderRow
 }else{
 if(canFull)b.append(choiceRow('Screen',['Window','Full screen'],()=>fullEl()?1:0,v=>setFullscreen(v===1)));
 else b.append(mk('p','pnote','Full screen is not available here.'));
-b.append(toggleRow('Speed display','speedo'),toggleRow('Mini map','radar',applyDisplay),toggleRow('Shadows','shadows',applyDisplay),choiceRow('Graphics',['Low','Medium','High'],()=>settings.quality,v=>{settings.quality=v;applyDisplay()}));
+b.append(toggleRow('Speed display','speedo'),toggleRow('Mini map','radar',applyDisplay),toggleRow('Shadows','shadows',applyDisplay),choiceRow('Graphics',['Low','Medium','High'],()=>settings.quality,v=>{settings.quality=v;applyDisplay()}),sliderRow('Draw distance','draw',10,100,applyDraw,'%'));
 }
 }
 function paneQuit(b){
@@ -2989,21 +3011,38 @@ refreshWheel();
 }
 const KEYS=[...CHARS.map(c=>[c.x,c.z]),...MISSIONS.flatMap(m=>m.stages.map(q=>q.p)),...SPOTS.map(q=>[q.x,q.z]),...ODDS.map(o=>o.p),[10,10],[11,20],HOSP_R,POLICE_R,...STREET_ART.map(a=>[a.x+(a.s==='w'?-a.w/2-3:a.w/2+3),a.z])];
 const VIEWS=['Close view','Far view','First person'];
+const FOVK=Object.freeze([[8,2],[5,1.5],[6,1.5]]);let fovKick=0;
 function updateCamera(dt){
 camY+=((keys.camL?1:0)-(keys.camR?1:0))*2.2*(settings.sens/50)*(dt||0);
 const tp=active?active.mesh.position:player.mesh.position,fp=state.cam===2;
 if(!drag&&settings.autoCenter&&active&&Math.abs(active.speed)>1){let d=(active.mesh.rotation.y+Math.PI)-camY;d=((d+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;camY+=d*.05}
 if(player.mesh.visible===fp)player.mesh.visible=!fp;
-const fov=fp?settings.fov+15:settings.fov;if(Math.abs(camera.fov-fov)>.1){camera.fov=fov;camera.updateProjectionMatrix()}
+let tk=0;
+if(active){const sf=clamp(Math.abs(active.speed)/Math.max(active.max||30,10),0,1),kk=FOVK[state.cam]||FOVK[0],al=clamp((active.ac||0)*Math.sign(active.speed||1)/Math.max(active.acc||20,10),-1.5,1.5);tk=sf*kk[0]+al*kk[1]}
+fovKick+=(tk-fovKick)*Math.min(1,4*(dt||.016));
+const fov=Math.min(105,(fp?settings.fov+15:settings.fov)+fovKick);
+if(Math.abs(camera.fov-fov)>.05){camera.fov=fov;camera.updateProjectionMatrix()}
 if(fp){
-const hx=player.mesh.position.x,hy=player.mesh.position.y+1.7,hz=player.mesh.position.z,yaw=camY+Math.PI,pitch=(.35-camX)*1.1;
+const hx=player.mesh.position.x,hy=player.mesh.position.y+1.7*(active?SIT[active.kind]||1:1),hz=player.mesh.position.z,yaw=camY+Math.PI,pitch=(.35-camX)*1.1;
 camera.position.set(hx,hy,hz);camTarget.set(hx+Math.sin(yaw)*Math.cos(pitch)*10,hy+Math.sin(pitch)*10,hz+Math.cos(yaw)*Math.cos(pitch)*10);camera.lookAt(camTarget);
 }else{
-const dist=(active?11:7)*(state.cam===1?1.9:1),h=dist*Math.sin(camX),hd=dist*Math.cos(camX);
+const dist=((active?11:7)+fovKick*.05)*(state.cam===1?1.9:1),h=dist*Math.sin(camX),hd=dist*Math.cos(camX);
 camera.position.lerp(V3(tp.x+hd*Math.sin(camY),tp.y+h+1.2,tp.z+hd*Math.cos(camY)),.12);
 camTarget.lerp(V3(tp.x,tp.y+1.4,tp.z),.15);camera.lookAt(camTarget);
 }
 sunL.position.set(tp.x+sunOff.x,sunOff.y,tp.z+sunOff.z);sunL.target.position.set(tp.x,0,tp.z);
+}
+const sightFr=new THREE.Frustum(),sightMx=new THREE.Matrix4(),sightPt=V3(0,0,0);
+function inSight(x,z){const pp=player.mesh.position;if(Math.hypot(x-pp.x,z-pp.z)>90)return false;sightPt.set(x,1,z);return sightFr.containsPoint(sightPt)}
+function updateParked(dt){
+camera.updateMatrixWorld();sightMx.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);sightFr.setFromProjectionMatrix(sightMx);
+vehicles.forEach(v=>{
+if(!v.used||v===active||v.coast||v.rescue)return;
+const p=v.mesh.position;
+if(inSight(p.x,p.z)||inSight(v.home.x,v.home.z)){v.away=0;return}
+v.away+=dt;
+if(v.away>=DAY_SECONDS/24){v.mesh.position.set(v.home.x,0,v.home.z);v.mesh.rotation.set(0,v.home.r,0);v.speed=0;v.steer=0;v.vy=0;v.used=false;v.away=0}
+})
 }
 function loop(){
 requestAnimationFrame(loop);
@@ -3011,7 +3050,7 @@ const dt=Math.min(clock.getDelta(),.1),tm=clock.elapsedTime;
 if(gameOn&&!paused&&!document.hidden&&!(touchDevice&&innerHeight>innerWidth)){
 if(!state.intro)state.stats.time+=dt;
 if(state.intro){updateIntro(dt);updateLife(dt,tm)}
-else{state.crashCd-=dt;updatePlayer(dt);if(active)updateVehicle(active,dt);updatePolice(dt);updateMission(dt);updateLife(dt,tm);updateCamera(dt);templeCheck()}
+else{state.crashCd-=dt;updatePlayer(dt);if(active){updateVehicle(active,dt);if(active)seatPlayer()}updatePolice(dt);updateMission(dt);updateLife(dt,tm);updateCamera(dt);templeCheck();updateParked(dt)}
 updateTime(dt);updateRain(dt);vehicles.forEach(v=>{if(!state.intro&&v.coast&&v!==active)updateVehicle(v,dt,true);updateLights(v,tm);emitExhaust(v,dt)});updateSmoke(dt);updateHeadlight();audio.setEngine(active?Math.abs(active.speed)/active.max:intro.eng,!!active||intro.eng>0,active?.kind);audio.tick(dt,!!state.mission&&state.mission.m.id===4);
 if(state.beam)state.beam.r.rotation.z+=dt*3;buildWorld.water.position.y=.06+Math.sin(tm)*.03;updateHud();updateWaypoint();
 }else{audio.setEngine(0,false);audio.setRain(0);if(!gameOn)titleCam(tm)}
@@ -3111,9 +3150,9 @@ const PH_AV=[['#ffb02e','#e4452b'],['#58d0ff','#2d7ff9'],['#3ddc97','#12907f'],[
 const PH_STATUS=['Chilling','On a mission','Driving around','Hungry','Open for fares','Busy','Do not disturb'];
 const PH_BOOK=[
 {n:'Iqbal Uncle',num:'2201',role:'Garage boss',col:'#ffb02e',u:0,at:[10,14],talk:{hi:'Aru! Come by the garage when you get a minute.',job:'Open your Taskboard. Your next level is waiting.',tip:'Fix the engine first. Chase glory later.',thanks:'Anytime, kid. Now go get that part!',help:'Stay calm. If a job goes wrong, a taxi will bring you back.'}},
-{n:'Meera',num:'2202',role:'Neighbour',col:'#2f9e9e',u:0,at:[-12,42],talk:{hi:'Hey Aru! Mind the cows near my lane today.',job:'No job from me, but the market is full of fares.',tip:'Cows always win at the crossing. Slow down.',thanks:'You are the best!',help:'Ask Ms Guider on your phone. She knows every lane.'}},
+{n:'Meera',num:'2202',role:'Neighbour',col:'#2f9e9e',u:0,at:[-64,48.5],talk:{hi:'Hey Aru! Mind the cows near my lane today.',job:'No job from me, but the market is full of fares.',tip:'Cows always win at the crossing. Slow down.',thanks:'You are the best!',help:'Ask Ms Guider on your phone. She knows every lane.'}},
 {n:'Tara',num:'2203',role:'Parts trader',col:'#e4452b',u:0,at:[30,-12],talk:{hi:'Parts are in stock. Come down to Chowk Bazaar.',job:'I might need a parcel moved soon. Watch Roadcall.',tip:'Use the side lanes when the main road is jammed.',thanks:'Good deal! Come again.',help:'Come over. I will find what you need.'}},
-{n:'Dev',num:'2204',role:'Bus driver',col:'#3b82f6',u:0,at:[12,36],talk:{hi:'Route 108 never sleeps!',job:'Finish more levels and I will lend you my bus.',tip:'Big bus, wide turns. Take the bends slowly.',thanks:'Ha! Anytime, friend.',help:'Stuck? Wave down the next bus.'}},
+{n:'Dev',num:'2204',role:'Bus driver',col:'#3b82f6',u:0,at:[-114,-12],talk:{hi:'Route 108 never sleeps!',job:'Finish more levels and I will lend you my bus.',tip:'Big bus, wide turns. Take the bends slowly.',thanks:'Ha! Anytime, friend.',help:'Stuck? Wave down the next bus.'}},
 {n:'Bunty',num:'2205',role:'Scooter racer',col:'#8e44ad',u:0,at:[-12,-9],talk:{hi:'Race me any time, mechanic.',job:'A friendly scooter race is coming. Be ready!',tip:'Shortcuts are fast, but watch the walls.',thanks:'No worries, champ.',help:'Scooter shaking? Your tune-up is overdue.'}},
 {n:'Raju Bhai',num:'2206',role:'Taxi stand boss',col:'#f59e0b',u:2,at:[-34,-8],talk:{hi:'Taxi fares are busy today.',job:'Open Roadcall. There are fares waiting.',tip:'Short pickups pay best. Do not waste time.',thanks:'Chalo, see you at the stand.',help:'Wasted or busted? A taxi will be waiting for you.'}},
 {n:'Pappan',num:'2207',role:'Auto driver',col:'#1d4ed8',u:4,at:[15,13],talk:{hi:'That old auto still runs like a dream.',job:'Short auto rides pay well. Try Roadcall.',tip:'Autos are light. Take corners gently.',thanks:'Arrey, no problem!',help:'Take the auto if your legs are tired.'}},
@@ -3134,8 +3173,8 @@ const PH_SITES=[
 {u:'chowk-bazaar.gully',t:'Chowk Bazaar Directory',kw:'shops market bazaar sweets tiffin spares traders chai',s:'Every stall and shop on the main road.',b:()=>[['h','Shops'],['l',SHOPS.filter(q=>q.t).map(q=>phTitle(q.t)+(q.s?': '+q.s:''))],['p','Open from morning until late evening.']]},
 {u:'gully-guide.gully',t:'Gully Guide',kw:'guide tips unlock levels vehicles areas zones hints help how',s:'Tips, unlocks and secrets for new players.',b:()=>[['h','Vehicles'],['l',Object.keys(VEH_UNLOCK).map(k=>VEHICLES[k].name+': '+(VEH_UNLOCK[k]?'after Level '+VEH_UNLOCK[k]:'ready from the start'))],['h','New areas'],['l',Object.keys(ZONES).map(k=>ZONES[k].name+': after Level '+ZONES[k].need)],['h','Headlights'],['p','Auto turns lights on at night. You can change them in the Motor app.']]},
 {u:'safe-streets.gully',t:'Safe Streets',kw:'police wanted stars chase safe fine busted wasted law',s:'How to stay out of trouble in Nayapur.',b:()=>[['h','Staying safe'],['l',['Stars show how much the police want you','Run far and break their view to lose a star','Resting at your flat helps too','If you get wasted or busted, money comes out of your Wallet']],['a','Pin the police station',()=>phPin(80,-11,'Police Station')]]},
-{u:'cheats.gully',t:'Gully Underground Forum',kw:'',s:'Secret street rumors and hidden mechanic codes.',hidden:true,b:()=>[['h','Whispered on the Streets of Nayapur'],['p','Old mechanics and street racers trade secret words. Type them anytime while walking or driving:'],['l',['KISAN — Calls in a heavy farm tractor','RAFTAAR — Delivers a tuned sports coupe','V10 — Drops a screaming Formula race car','VARDI — Equips the official khaki uniform','ASLA — Unlocks the full heavy weapon arsenal']],['a','Test V10 Formula Car Now',()=>{CODES.V10()}]]},
-{u:'cheats.nayapur',t:'Secret City Files',kw:'',s:'Secret city cheat codes.',hidden:true,b:()=>[['h','Top Secret Codes'],['p','Hidden codes from the city control room:'],['l',['AAG — Equips the industrial flamethrower','BOMB — Arms high-explosive frag grenades','NETAJI — Equips the crisp white kurta','RACER — Equips the red F1 racing suit']],['a','Unlock Full Arsenal (ASLA)',()=>{CODES.ASLA()}]]}
+{u:'cheats.gully',t:'Gully Underground Forum',kw:'',s:'Secret street rumors and hidden mechanic codes.',hidden:true,b:()=>[['h','Whispered on the Streets of Nayapur'],['p','Old mechanics and street racers trade secret words. Type them anytime while walking or driving:'],['l',['KISAN — Calls in a heavy farm tractor','RAFTAAR — Delivers a tuned sports coupe','V10 — Drops a screaming Formula race car','ASLA — Unlocks the full heavy weapon arsenal']],['a','Test V10 Formula Car Now',()=>{CODES.V10()}]]},
+{u:'cheats.nayapur',t:'Secret City Files',kw:'',s:'Secret city cheat codes.',hidden:true,b:()=>[['h','Top Secret Codes'],['p','Hidden codes from the city control room:'],['l',['AAG — Equips the industrial flamethrower','BOMB — Arms high-explosive frag grenades','NETAJI — Parks a white VIP SUV']],['a','Unlock Full Arsenal (ASLA)',()=>{CODES.ASLA()}]]}
 ];
 const PH_PLACES_EXTRA=[{n:'Police Station',p:[80,-11]},{n:'City Hospital',p:[-80,-11]},{n:"Dev's Home",p:[-114,-14]},{n:"Meera's Home",p:[-64,50]}];
 const PH_PREP_T=8,PH_RIDE_T=10;
@@ -3832,11 +3871,11 @@ try{renderer=new THREE.WebGLRenderer({canvas:$('view'),antialias:true})}catch(e)
 renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,600);clock=new THREE.Clock();
 buildWorld();makeRain();makePlayer();player.mesh.visible=false;CHARS.forEach(makeChar);speech.init();
-makeVehicle('taxi',-36,-14,0);makeVehicle('car',192,6,Math.PI);makeVehicle('bus',150,96,Math.PI/2);makeVehicle('bike',-192,8,0);makeVehicle('car',-150,96,Math.PI/2);makeVehicle('auto',24,150,0);makeVehicle('scooter',-72,150,0);makeVehicle('car',100,150,Math.PI/2);
+makeVehicle('taxi',-36,-14,0);makeVehicle('car',192,6,Math.PI);makeVehicle('bike',-192,8,0);makeVehicle('car',-150,96,Math.PI/2);makeVehicle('auto',24,150,0);makeVehicle('scooter',-72,150,0);makeVehicle('car',100,150,Math.PI/2);
 [[0x4263eb,152,-40,152,120],[0xd6336c,-152,-40,-152,120],[0x2f9e44,-110,154,110,154],[0xf08c00,200,20,200,140],[0x7048e8,-200,20,-200,140],[0x0ca678,-30,200,30,200]].forEach(p=>makePerson(p[0],p[1],p[2],p[3],p[4]));
 [[60,154],[-40,156],[154,40],[-154,30]].forEach(c=>makeCow(c[0],c[1]));
-makeVehicle('auto',3,13,Math.PI/2);makeVehicle('taxi',-6,11,0);makeVehicle('scooter',5,16,0);makeVehicle('scooter',-14,-12,0);makeVehicle('scooter',-3,-10,Math.PI);makeVehicle('auto',-48,-20,0);makeVehicle('taxi',30,-3,Math.PI/2);makeVehicle('scooter',-90,-3,0);makeVehicle('taxi',100,70,Math.PI);makeVehicle('auto',-100,70,0);makeVehicle('scooter',70,-8,Math.PI/2);makeVehicle('car',-16,8,0);makeVehicle('car',60,-8,Math.PI/2);makeVehicle('car',100,-10,0);makeVehicle('bike',13,13,0);makeVehicle('bike',-100,-10,0);makeVehicle('bus',80,40,0);makeVehicle('bus',-96,40,0);
-[[0xe4452b,8,-30,8,40],[0x2f9e44,-8,-6,-8,45],[0xf7b500,-40,8,40,8],[0x8e44ad,-40,-8,40,-8],[0x1c7ed6,-52,-45,52,-45],[0xe67700,52,-40,52,60],[0xc2255c,-52,60,-52,-40],[0x0b7285,20,-8,-20,-8],[0xd9480f,0,50,0,66],[0x5c7cfa,-92,-40,-92,90],[0xe8590c,92,-40,92,90],[0x7048e8,60,-8,130,-8],[0xd6336c,-60,8,-130,8],[0x12b886,-100,100,100,100],[0xf08c00,0,100,0,130],[0x2f9e44,100,10,100,80],[0xc2255c,-100,10,-100,80]].forEach(p=>makePerson(p[0],p[1],p[2],p[3],p[4]));
+makeVehicle('auto',3,13,Math.PI/2);makeVehicle('taxi',-6,11,0);meeraScooter=makeVehicle('scooter',-9,60.5,0);makeVehicle('scooter',-14,-12,0);makeVehicle('scooter',-3,-10,Math.PI);makeVehicle('auto',-48,-20,0);makeVehicle('taxi',30,-3,Math.PI/2);makeVehicle('scooter',-90,-3,0);makeVehicle('taxi',100,70,Math.PI);makeVehicle('auto',-100,70,0);makeVehicle('scooter',70,-8,Math.PI/2);makeVehicle('car',-16,8,0);makeVehicle('car',60,-8,Math.PI/2);makeVehicle('car',100,-10,0);makeVehicle('bike',13,13,0);makeVehicle('bike',-100,-10,0);[92,96,100].forEach(x=>makeVehicle('bus',x,60,Math.PI));[-100,-96,-92].forEach(x=>makeVehicle('ambulance',x,-24,0));makeVehicle('tractor',36,164,Math.PI/2);makeVehicle('truck',-156,80,0);const dc=makeVehicle('car',-132,-24,0);dc.name="Dev's Car";dc.pm.forEach(m=>{m.material=m.material.clone();m.material.color.setHex(0x2563eb)});
+[[0xe4452b,8,-30,8,40],[0x2f9e44,-8,-6,-8,45],[0xf7b500,-40,8,40,8],[0x8e44ad,-40,-8,40,-8],[0x1c7ed6,-52,-45,52,-45],[0xe67700,52,-40,52,60],[0xc2255c,-52,60,-52,-40],[0x0b7285,20,-8,-20,-8],[0xd9480f,0,50,0,66],[0x5c7cfa,-88,-40,-88,90],[0xe8590c,104,-40,104,90],[0x7048e8,60,-8,130,-8],[0xd6336c,-60,8,-130,8],[0x12b886,-100,100,100,100],[0xf08c00,0,100,0,130],[0x2f9e44,100,10,100,80],[0xc2255c,-100,10,-100,80]].forEach(p=>makePerson(p[0],p[1],p[2],p[3],p[4]));
 [[-20,11],[16,-39],[10,28],[56,30],[-56,40],[84,28],[-84,8],[60,118],[-60,118],[12,120],[86,-12]].forEach(c=>makeCow(c[0],c[1]));
 if(location.hash==='#go')setTimeout(()=>$('startBtn').click(),50);
 bindInput();phBind();applyDisplay();audio.apply();camera.position.set(0,6,76);camTarget.set(0,1,66);camera.lookAt(camTarget);loop();
