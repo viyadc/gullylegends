@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Portrait Camera</title>
+  <style>
+    body { margin: 0; background: #111; color: #fff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; }
+    canvas { width: 100%; max-width: 480px; border-radius: 14px; margin-top: 12px; background: #000; }
+    .controls { width: 90%; max-width: 480px; margin: 14px 0; display: flex; flex-direction: column; gap: 10px; }
+    label { display: flex; justify-content: space-between; font-size: 14px; }
+    button { padding: 14px; font-size: 16px; border: none; border-radius: 999px; background: #fff; color: #111; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <video id="video" autoplay playsinline hidden></video>
+  <canvas id="view"></canvas>
+
+  <div class="controls">
+    <label>Blur Strength: <span id="blurVal">14px</span></label>
+    <input id="blurSlider" type="range" min="0" max="30" value="14" />
+    <button id="snap">Save Portrait Photo</button>
+  </div>
+
+  <script type="module">
+    import { FilesetResolver, ImageSegmenter } from "https://jsdelivr.net";
+
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("view");
+    const ctx = canvas.getContext("2d");
+    const blurSlider = document.getElementById("blurSlider");
+    const blurVal = document.getElementById("blurVal");
+
+    // Offscreen canvases for mask feathering & person cutout
+    const maskCanvas = document.createElement("canvas");
+    const maskCtx = maskCanvas.getContext("2d");
+    const fgCanvas = document.createElement("canvas");
+    const fgCtx = fgCanvas.getContext("2d");
+
+    blurSlider.oninput = () => (blurVal.textContent = `${blurSlider.value}px`);
+
+    // 1. Initialize MediaPipe Selfie Segmenter on GPU
+    const vision = await FilesetResolver.forVisionTasks(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm"
+    );
+    const segmenter = await ImageSegmenter.createFromOptions(vision, {
+      baseOptions: {
+        modelAssetPath:
+          "https://googleapis.com",
+        delegate: "GPU"
+      },
+      runningMode: "VIDEO",
+      outputCategoryMask: false,
+      outputConfidenceMasks: true
+    });
+
+    // 2. Start camera (use "user" for front selfie or "environment" for rear)
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }
+    });
+    video.srcObject = stream;
+    await video.play();
+
+    let lastTime = -1;
+    function renderLoop() {
+      if (video.currentTime !== lastTime && video.videoWidth > 0) {
+        lastTime = video.currentTime;
+        const w = video.videoWidth;
+        const h = video.videoHeight;
+
+        if (canvas.width !== w) {
+          canvas.width = maskCanvas.width = fgCanvas.width = w;
+          canvas.height = maskCanvas.height = fgCanvas.height = h;
+        }
+
+        const result = segmenter.segmentForVideo(video, performance.now());
+        const confidence = result.confidenceMasks[0].getAsFloat32Array();
+
+        // Build alpha mask from AI confidence scores
+        const maskImg = maskCtx.createImageData(w, h);
+        for (let i = 0; i < confidence.length; i++) {
+          // Smooth threshold for cleaner hair/edge transition
+          const c = Math.min(1, Math.max(0, (confidence[i] - 0.35) / 0.45));
+          maskImg.data[i * 4 + 3] = c * 255;
+        }
+        maskCtx.putImageData(maskImg, 0, 0);
+
+        // Cut out sharp foreground subject using feathered mask
+        fgCtx.clearRect(0, 0, w, h);
+        fgCtx.filter = "blur(2px)"; // Feather mask edges slightly
+        fgCtx.drawImage(maskCanvas, 0, 0);
+        fgCtx.filter = "none";
+        fgCtx.globalCompositeOperation = "source-in";
+        fgCtx.drawImage(video, 0, 0, w, h);
+        fgCtx.globalCompositeOperation = "source-over";
+
+        // Draw blurred background + sharp foreground
+        ctx.filter = `blur(${blurSlider.value}px)`;
+        ctx.drawImage(video, 0, 0, w, h);
+        ctx.filter = "none";
+        ctx.drawImage(fgCanvas, 0, 0);
+
+        result.close();
+      }
+      requestAnimationFrame(renderLoop);
+    }
+    renderLoop();
+
+    // 3. Download full-resolution portrait shot
+    document.getElementById("snap").onclick = () => {
+      const link = document.createElement("a");
+      link.download = `portrait-${Date.now()}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    };
+  </script>
+</body>
+</html>
