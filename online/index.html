@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net/npm/@dimforge/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net/npm/@dimforge/ https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://0.peerjs.com wss://0.peerjs.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Gully Legends</title>
 <meta name="claude:search" content="Gully Legends is a 3D open-world driving and street adventure set in the Indian city of Nayapur. Walk, ride scooters, autos, taxis and buses, take side jobs, shop, dodge the police and help save the gully. Looks like a colourful low-poly city game, similar to a pocket-sized GTA.">
@@ -5872,7 +5872,7 @@ if(active)keys.run=false;
 if(settings.radar){const c=(active?active.mesh:player.mesh).position,tz=active?1.7-Math.min(Math.abs(active.speed)/(active.max||1),1)*.75:1.7;radarView.s+=(tz-radarView.s)*.06;drawWorld($('radar').getContext('2d'),200,200,c.x,c.z,radarView.s,{radar:true,rot:camY})}
 }
 const ACTS=Object.freeze([['up','Move forward'],['down','Move back'],['left','Move left'],['right','Move right'],['run','Run'],['jump','Jump or handbrake'],['act','Talk, shop, pray'],['veh','Get in or out of a vehicle'],['fire','Attack'],['swap','Next weapon'],['reload','Reload weapon'],['armor','Wear body armor'],['target','Aim (hold; right click also works)'],['wheel','Weapon wheel (hold)'],['cam','Change camera view'],['camL','Turn camera left'],['camR','Turn camera right'],['lights','Headlights'],['horn','Horn'],['map','Map'],['phone','Phone'],['menu','Pause menu']]);
-const PAUSE_TABS=Object.freeze(['Resume','Map','Stats','Settings','Quit Game']);
+const PAUSE_TABS=Object.freeze(['Resume','Map','Stats','Online','Settings','Quit Game']);
 const SUBS=Object.freeze(['Controls','Audio','Camera','Display']);
 const MAP_CX=0,MAP_CZ=88,MAP_S=1.05;
 const KEY_NAMES={ControlRight:'Right Ctrl',ControlLeft:'Left Ctrl',ShiftLeft:'Left Shift',ShiftRight:'Right Shift',AltLeft:'Left Alt',AltRight:'Right Alt',Escape:'Esc',Space:'Space',Tab:'Tab',Enter:'Enter',Backquote:'`',Minus:'-',Equal:'=',Comma:',',Period:'.',Slash:'/',Semicolon:';',Quote:"'",BracketLeft:'[',BracketRight:']',Backslash:'\\'};
@@ -5990,7 +5990,7 @@ const t=mk('button','pbtn'+(n===state.tab?' on':''),n);
 t.addEventListener('click',()=>{if(n==='Resume'){closeScreen('menuScreen');return}state.tab=n;state.rebind=null;state.confirm=false;renderMenu()});
 nav.append(t);
 });
-const panes={'Map':paneMap,'Stats':paneStats,'Settings':paneSettings,'Quit Game':paneQuit};
+const panes={'Map':paneMap,'Stats':paneStats,'Online':paneOnline,'Settings':paneSettings,'Quit Game':paneQuit};
 (panes[state.tab]||paneMap)(body);
 }
 function toggleMap(){
@@ -6235,16 +6235,16 @@ v.away+=dt;
 if(v.away>=DAY_SECONDS/24){v.mesh.position.set(v.home.x,0,v.home.z);v.mesh.rotation.set(0,v.home.r,0);v.speed=0;v.steer=0;v.vy=0;v.used=false;v.away=0}
 })
 }
-const NET={on:false,host:false,id:'',name:'',peer:null,conns:[],peers:new Map(),last:0,ui:null};
+const NET={msg:'Not online.',on:false,host:false,id:'',name:'',peer:null,conns:[],peers:new Map(),last:0,ui:null};
 const NET_COLORS=[0xe4452b,0x3b82f6,0x16a34a,0xf7b500,0x9333ea,0x0d9488,0xdb2777,0xf97316];
 function netLoad(cb){
 if(typeof Peer!=='undefined')return cb();
 const s=document.createElement('script');
 s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
-s.onload=cb;s.onerror=()=>netStatus('Could not reach the internet.');
+s.onload=cb;s.onerror=()=>netStatus('Could not load online play. Check your connection and try again.');
 document.head.appendChild(s);
 }
-function netStatus(t){if(NET.ui)NET.ui.st.textContent=t}
+function netStatus(t){NET.msg=t;if(NET.ui)NET.ui.st.textContent=t}
 function netEmit(m){
 m.id=NET.id;m.n=NET.name;
 NET.conns.forEach(c=>{if(c.open)c.send(m)});
@@ -6352,26 +6352,16 @@ function netHit(p,d){if(NET.on&&d>0)netEmit({t:'h',to:p.id,d:Math.round(d)})}
 function netBlast(x,z,rad,dmg){
 NET.peers.forEach(p=>{const d=Math.hypot(p.x-x,p.z-z);if(d<rad)netHit(p,dmg*(1-d/rad)+3)});
 }
-function netBuild(){
-const css='position:fixed;z-index:60;font:13px sans-serif;color:#fff;';
-const btn=document.createElement('button');
-btn.textContent='Online';btn.style.cssText=css+'left:10px;bottom:10px;padding:8px 12px;background:#000a;border:1px solid #fff5;border-radius:8px;cursor:pointer;display:none';
-const box=document.createElement('div');
-box.style.cssText=css+'left:10px;bottom:52px;width:230px;padding:10px;background:#000d;border:1px solid #fff5;border-radius:8px;display:none';
-const mk=(t,ph)=>{const i=document.createElement(t);if(ph)i.placeholder=ph;i.style.cssText='display:block;width:100%;box-sizing:border-box;margin:0 0 6px;padding:6px;border-radius:6px;border:1px solid #fff5;background:#222;color:#fff;font:13px sans-serif';return i};
-const nm=mk('input','Your name'),cd=mk('input','Room code'),hb=mk('button'),jb=mk('button'),lb=mk('button'),st=document.createElement('div'),ls=document.createElement('div');
-nm.maxLength=12;cd.maxLength=4;hb.textContent='Host a room';jb.textContent='Join room';lb.textContent='Leave';
-[hb,jb,lb].forEach(b=>b.style.cssText+=';cursor:pointer');
-st.style.cssText='margin-top:4px';ls.style.cssText='margin-top:4px;opacity:.8';st.textContent='Not online.';
-hb.onclick=netHost;jb.onclick=netJoin;lb.onclick=()=>{if(NET.on){netEmit({t:'q'});}netLeave()};
-box.append(nm,hb,cd,jb,lb,st,ls);
-btn.onclick=()=>{box.style.display=box.style.display==='none'?'block':'none'};
-document.body.append(btn,box);
-NET.ui={btn,box,nm,cd,st,ls};
+function paneOnline(b){
+b.append(mk('h3','phead','Online'),mk('p','pnote','Host a room and share the 4 letter code, or type a friend\'s code to join. Everyone needs internet.'));
+const inp=(ph,len,val)=>{const i=mk('input');i.placeholder=ph;i.maxLength=len;i.value=val||'';i.style.cssText='display:block;width:100%;max-width:320px;box-sizing:border-box;margin:0 0 10px;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:600 15px DM Sans,sans-serif';return i};
+const nm=inp('Your name',12,NET.name||(NET.ui&&NET.ui.nm.value)),cd=inp('Room code',4,NET.ui&&NET.ui.cd.value),st=mk('div','pnote',NET.msg),ls=mk('div','pnote');
+const big=(t,fn)=>{const x=mk('button','pbig',t);x.addEventListener('click',fn);return x};
+NET.ui={nm,cd,st,ls};
+b.append(nm,big('Host a room',netHost),cd,big('Join room',netJoin),big('Leave room',()=>{if(NET.on)netEmit({t:'q'});netLeave()}),st,ls);
+netList();
 }
 function netTick(dt){
-if(!NET.ui)netBuild();
-NET.ui.btn.style.display=gameOn?'block':'none';
 if(!NET.on)return;
 NET.last+=dt;
 if(NET.last>.08){
